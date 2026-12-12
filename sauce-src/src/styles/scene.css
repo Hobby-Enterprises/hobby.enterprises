@@ -1,0 +1,301 @@
+/* The room SVG fills the screen. preserveAspectRatio="xMidYMax slice" crops it: phones see
+   the center column (x 520-920), desktops see the whole room. Screens wider than the room
+   (16:9 monitors, landscape phones) would lose the top of the wall, so there the room is
+   sized to the screen's height and centered, with the wall color filling the sides.
+   Very short windows get a minimum height and scroll instead of shrinking the room. */
+#stage {
+  --room-h: max(100svh, 480px);
+  width: 100%;
+  height: var(--room-h);
+  overflow: hidden;
+  background: #3b2412;
+}
+
+.room {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-aspect-ratio: 8/5) {
+  .room {
+    width: calc(var(--room-h) * 1.6);
+    margin-inline: auto;
+  }
+}
+
+/* Portrait screens get the close-up wall crop from the approved mock-up; landscape gets the
+   full wall photo. */
+#wall-mobile {
+  display: none;
+}
+@media (orientation: portrait) {
+  #wall-mobile {
+    display: inline;
+  }
+  #wall-desktop {
+    display: none;
+  }
+}
+
+.sign-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: 500;
+  fill: #ff6a1f;
+}
+.sign-tagline,
+.hint-text {
+  font-family: system-ui, sans-serif;
+  font-size: 12.5px;
+  fill: #ffd9a8;
+}
+.hint-text {
+  font-size: 12px;
+}
+.hint-title {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.hint-sub {
+  font-size: 11.5px;
+  fill: #e8c79a;
+}
+.venmo-title {
+  font-family: system-ui, sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  fill: #008cff;
+}
+.venmo-sub {
+  font-family: system-ui, sans-serif;
+  font-size: 4.6px;
+  fill: #3d4f63;
+}
+.shop-title {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  fill: #ffd9a8;
+}
+.shop-sub {
+  font-family: system-ui, sans-serif;
+  font-size: 8px;
+  fill: #c9a77a;
+}
+.games-title,
+.games-start {
+  font-family: ui-monospace, 'Courier New', monospace;
+}
+.games-title {
+  font-size: 12px;
+  fill: #ffd23f;
+}
+.games-start {
+  font-size: 11px;
+  fill: #fff;
+}
+
+/* Hotspots (see src/interactions/hotspot.ts) */
+/* Only hotspots take taps, so decor drawn on top (cables, shadows) never swallows one. */
+.room {
+  pointer-events: none;
+}
+.hotspot {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hotspot .hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.hotspot:focus-visible .hit {
+  stroke: #ffd23f;
+}
+
+#hint {
+  transition: opacity 600ms ease;
+}
+#hint.is-gone {
+  opacity: 0;
+}
+/* A soft glow all the time; on first load the hint bounces three times and the glow flares. */
+#hint {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.hint-glow {
+  opacity: 0.6;
+}
+#hint.is-intro {
+  animation: hint-bounce 0.7s ease-out 0.6s 3;
+}
+#hint.is-intro .hint-glow {
+  animation: hint-glow 0.7s ease-in-out 0.6s 3;
+}
+@keyframes hint-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-14px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-4px);
+  }
+  85% {
+    transform: translateY(0);
+  }
+}
+@keyframes hint-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.is-gone {
+  pointer-events: none;
+}
+
+/* Transform origins for animated parts (SVG defaults to the coordinate origin). */
+#dog-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+/* Outlet fire: each flame layer flickers from its base; the whole fire grows from the outlet. */
+.flame,
+.fire-grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.flame {
+  animation: flame-flicker 0.5s ease-in-out infinite alternate;
+}
+.flame-b {
+  animation-duration: 0.37s;
+  animation-delay: -0.1s;
+}
+.flame-c {
+  animation-duration: 0.29s;
+  animation-delay: -0.2s;
+}
+.fire-glow {
+  animation: fire-glow 0.8s ease-in-out infinite alternate;
+}
+.smoke-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+#outlet-fire:not(.is-burning) * {
+  animation: none;
+}
+@keyframes flame-flicker {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  33% {
+    transform: scale(1.06, 0.9) skewX(4deg);
+  }
+  66% {
+    transform: scale(0.94, 1.1) skewX(-4deg);
+  }
+  100% {
+    transform: scale(1.02, 0.96) skewX(2deg);
+  }
+}
+@keyframes fire-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+/* The tail lies on the carpet and pivots where it disappears behind Dirt's rear. */
+#dog-tail {
+  transform-box: fill-box;
+  transform-origin: 3% 75%;
+}
+#outlet-spark,
+.puddle,
+#keyboard image,
+#mouse image,
+#fridge {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#outlet-spark {
+  opacity: 0;
+}
+#outlet-scorch {
+  display: none;
+}
+
+/* Idle loops: transform and opacity only. Paused while the tab is hidden. */
+#dog-body {
+  animation: dog-breathe 3.4s ease-in-out infinite;
+}
+/* Panting: quick, shallow breaths while Dirt is smiling. */
+#dog-body.is-panting {
+  animation: dog-pant 0.34s ease-in-out infinite;
+}
+#games-press-start {
+  animation: press-start 1.2s steps(1, end) infinite;
+}
+#games-chili {
+  animation: chili-bob 1.6s ease-in-out infinite;
+}
+#pc-led {
+  animation: hdd-led 5s steps(1, end) infinite;
+}
+.room.is-paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes dog-breathe {
+  50% {
+    transform: scaleY(1.012);
+  }
+}
+@keyframes dog-pant {
+  50% {
+    transform: scale(1.012, 1.02);
+  }
+}
+@keyframes press-start {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes chili-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes hdd-led {
+  0%,
+  60%,
+  64%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  62%,
+  67%,
+  72% {
+    opacity: 0.25;
+  }
+}

@@ -1,0 +1,9 @@
+dist
+node_modules
+docs/HOBBY_SITE_PLAN.md
+docs/*.svg
+public
+test-results
+playwright-report
+tests/__shots__
+package-lock.json

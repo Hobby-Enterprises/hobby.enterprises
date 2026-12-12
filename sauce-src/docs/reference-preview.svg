@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="700" viewBox="0 0 380 700" role="img"><title>Hobby Hot Sauce mobile homepage concept</title><desc>Reference drawing for the messy-office homepage: standing desk, split monitor (Wikipedia / Hobby Games), tipped sauce bottle, open mini fridge, dog, RGB gaming PC, tangled cables, sparking outlet, shaggy green carpet.</desc>
+<style>
+text{font-family:system-ui,sans-serif}
+.blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}
+@keyframes bl{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}}
+.pant{transform-box:fill-box;transform-origin:top;animation:pt .35s ease-in-out infinite alternate}
+@keyframes pt{to{transform:scaleY(1.3)}}
+.ear{transform-box:fill-box;transform-origin:top;animation:er 5s infinite}
+@keyframes er{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-22deg)}78%{transform:rotate(8deg)}82%{transform:rotate(-18deg)}86%{transform:rotate(0)}}
+.wag{transform-box:fill-box;transform-origin:right bottom;animation:wg .5s ease-in-out infinite alternate}
+@keyframes wg{to{transform:rotate(-22deg)}}
+.rgb{animation:rg 3s linear infinite}
+@keyframes rg{0%,100%{stroke:#ff2d6f}33%{stroke:#2dff8a}66%{stroke:#3b8bff}}
+.rgbf{animation:rf 3s linear infinite}
+@keyframes rf{0%,100%{fill:#ff2d6f}33%{fill:#2dff8a}66%{fill:#3b8bff}}
+.spark{animation:sp 2.6s infinite}
+@keyframes sp{0%,78%,100%{opacity:0}80%,84%{opacity:1}82%,86%{opacity:.15}}
+.drip{animation:dr 1.8s ease-in infinite}
+@keyframes dr{0%{transform:translateY(0);opacity:1}100%{transform:translateY(60px);opacity:0}}
+.wob{transform-box:fill-box;transform-origin:center bottom;animation:wb 1.2s ease-in-out infinite alternate}
+@keyframes wb{to{transform:rotate(7deg)}}
+.ps{animation:ps 1s steps(2) infinite}
+@keyframes ps{50%{opacity:0}}
+</style>
+<rect x="0" y="0" width="380" height="600" fill="#8b5a2b"/>
+<rect x="38" y="0" width="38" height="600" fill="#94622f"/>
+<rect x="114" y="0" width="38" height="600" fill="#94622f"/>
+<rect x="190" y="0" width="38" height="600" fill="#94622f"/>
+<rect x="266" y="0" width="38" height="600" fill="#94622f"/>
+<rect x="342" y="0" width="38" height="600" fill="#94622f"/>
+<g stroke="#5e3a17" stroke-width="2"><line x1="38" y1="0" x2="38" y2="600"/><line x1="76" y1="0" x2="76" y2="600"/><line x1="114" y1="0" x2="114" y2="600"/><line x1="152" y1="0" x2="152" y2="600"/><line x1="190" y1="0" x2="190" y2="600"/><line x1="228" y1="0" x2="228" y2="600"/><line x1="266" y1="0" x2="266" y2="600"/><line x1="304" y1="0" x2="304" y2="600"/><line x1="342" y1="0" x2="342" y2="600"/></g>
+<rect x="70" y="26" width="240" height="60" rx="8" fill="#24160b" stroke="#ff8a1f" stroke-width="2"/>
+<circle cx="80" cy="36" r="2.5" fill="#bbb"/><circle cx="300" cy="36" r="2.5" fill="#bbb"/>
+<text x="190" y="60" text-anchor="middle" style="font-family:Georgia,serif;font-size:22px;font-weight:500;fill:#ff6a1f">Hobby Hot Sauce</text>
+<text x="190" y="77" text-anchor="middle" style="font-size:11px;fill:#ffd9a8">small batch. big mess.</text>
+<ellipse cx="340" cy="398" rx="12" ry="7" fill="#3b2412" opacity="0.6"/>
+<rect x="318" y="400" width="22" height="34" rx="3" fill="#efe6cf" stroke="#a89c80"/>
+<rect x="324" y="420" width="2" height="6" fill="#555"/><rect x="332" y="420" width="2" height="6" fill="#555"/>
+<rect x="321" y="405" width="16" height="10" rx="2" fill="#222"/>
+<g fill="none" stroke-linecap="round">
+<path d="M130 326 C 110 380, 160 400, 120 466" stroke="#222" stroke-width="3"/>
+<path d="M200 326 C 210 380, 150 360, 160 420 C 170 470, 120 440, 140 470" stroke="#111" stroke-width="3"/>
+<path d="M260 326 C 330 340, 250 380, 300 400 S 340 380, 329 410" stroke="#333" stroke-width="3"/>
+<path d="M290 326 C 380 360, 280 420, 340 450 C 390 480, 300 520, 330 560 C 345 580, 320 590, 318 590" stroke="#e5e5e5" stroke-width="2.5"/>
+</g>
+<rect x="6" y="326" width="12" height="266" fill="#2a2a2a"/><rect x="362" y="326" width="12" height="266" fill="#2a2a2a"/>
+<rect x="0" y="588" width="30" height="7" rx="2" fill="#1d1d1d"/><rect x="350" y="588" width="30" height="7" rx="2" fill="#1d1d1d"/>
+<rect x="6" y="320" width="368" height="10" fill="#2a2a2a"/>
+<rect x="330" y="332" width="32" height="14" rx="2" fill="#1a1a1a"/>
+<text x="346" y="343" text-anchor="middle" style="font-size:11px;fill:#49e07a;font-family:monospace">42.5</text>
+<rect x="60" y="118" width="260" height="164" rx="6" fill="#1b1b1b"/>
+<rect x="68" y="126" width="122" height="146" fill="#fbfbf9"/>
+<text x="74" y="140" style="font-family:Georgia,serif;font-size:11px;fill:#222">Wikipedia</text>
+<line x1="74" y1="145" x2="184" y2="145" stroke="#ccc" stroke-width="1"/>
+<text x="74" y="162" style="font-family:Georgia,serif;font-size:14px;fill:#111">Hot sauce</text>
+<g fill="#c9c9c9"><rect x="74" y="170" width="106" height="4"/><rect x="74" y="178" width="106" height="4"/><rect x="74" y="186" width="90" height="4"/><rect x="74" y="202" width="58" height="4"/><rect x="74" y="210" width="58" height="4"/><rect x="74" y="218" width="58" height="4"/><rect x="74" y="226" width="44" height="4"/><rect x="74" y="244" width="106" height="4"/><rect x="74" y="252" width="80" height="4"/></g>
+<rect x="138" y="198" width="44" height="36" fill="#efe4d4"/>
+<path d="M148 222 Q160 228 174 206 Q170 220 150 226 Z" fill="#d12a1e"/>
+<rect x="190" y="126" width="122" height="146" fill="#20123f"/>
+<text x="251" y="146" text-anchor="middle" style="font-size:12px;fill:#ffd23f;font-family:monospace">Hobby Games</text>
+<g fill="#e53935"><rect x="240" y="176" width="6" height="6"/><rect x="246" y="176" width="6" height="6"/><rect x="234" y="182" width="6" height="6"/><rect x="240" y="182" width="6" height="6"/><rect x="246" y="182" width="6" height="6"/><rect x="252" y="182" width="6" height="6"/><rect x="240" y="188" width="6" height="6"/><rect x="246" y="188" width="6" height="6"/><rect x="252" y="188" width="6" height="6"/><rect x="246" y="194" width="6" height="6"/><rect x="252" y="194" width="6" height="6"/><rect x="258" y="200" width="6" height="6"/></g>
+<g fill="#43c45a"><rect x="246" y="170" width="6" height="6"/><rect x="252" y="164" width="6" height="6"/><rect x="196" y="232" width="110" height="6"/></g>
+<rect x="240" y="182" width="3" height="3" fill="#fff"/>
+<text class="ps" x="251" y="258" text-anchor="middle" style="font-size:11px;fill:#ffffff;font-family:monospace">press start</text>
+<line x1="190" y1="126" x2="190" y2="272" stroke="#000" stroke-width="2"/>
+<rect x="291" y="104" width="26" height="26" fill="#ffe066" transform="rotate(8 304 117)"/>
+<rect x="62" y="252" width="22" height="22" fill="#ff9fb2" transform="rotate(-10 73 263)"/>
+<polygon points="56,236 34,226 8,298 92,298" fill="#fff1a8" opacity="0.22"/>
+<rect x="180" y="280" width="20" height="16" fill="#222"/>
+<polygon points="14,296 366,296 376,306 4,306" fill="#d8c29c"/>
+<rect x="4" y="306" width="372" height="14" fill="#b39669"/>
+<ellipse cx="210" cy="300" rx="9" ry="2.5" fill="none" stroke="#8d6e46" stroke-width="1.2"/>
+<rect x="160" y="294" width="60" height="5" rx="2" fill="#222"/>
+<ellipse cx="26" cy="301" rx="12" ry="3.5" fill="#2b2b2b"/>
+<path d="M26 300 L18 250 L44 220" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M38 213 L62 222 L56 236 L33 226 Z" fill="#e5a50a"/>
+<circle cx="50" cy="298" r="6" fill="#f4f1ea" stroke="#c9c4b8"/><path d="M46 296 L52 300 L54 295" fill="none" stroke="#c9c4b8"/>
+<ellipse cx="138" cy="303" rx="28" ry="4" fill="#b3191c"/>
+<path d="M150 305 L150 322 Q150 328 154 328 Q158 328 158 322 L158 305 Z" fill="#b3191c"/>
+<circle class="drip" cx="154" cy="334" r="3" fill="#b3191c"/>
+<g transform="translate(64,284)"><rect x="0" y="2" width="48" height="16" rx="5" fill="#c62828"/><rect x="48" y="6" width="10" height="8" fill="#c62828"/><rect x="10" y="2" width="26" height="16" fill="#f5ecd7"/><text x="23" y="14" text-anchor="middle" style="font-size:11px;fill:#c62828">TMR</text></g>
+<rect x="104" y="299" width="7" height="5" rx="1" fill="#222"/>
+<rect x="122" y="290" width="130" height="13" rx="2" fill="#222"/>
+<g stroke="#4a4a4a" stroke-width="2.5" stroke-dasharray="6 2"><line x1="126" y1="294" x2="248" y2="294"/><line x1="129" y1="298" x2="245" y2="298"/></g>
+<line class="rgb" x1="124" y1="303" x2="250" y2="303" stroke-width="1.5"/>
+<path d="M270 292 C 266 270, 300 282, 286 296" fill="none" stroke="#222" stroke-width="1.5"/>
+<ellipse cx="270" cy="298" rx="8" ry="5.5" fill="#2a2a2a"/>
+<g transform="translate(290,254)"><rect x="8.5" y="0" width="9" height="5" fill="#222"/><rect x="9" y="5" width="8" height="10" fill="#8e1b1b"/><path d="M0 22 Q0 15 8 15 L18 15 Q26 15 26 22 L26 46 Q26 50 22 50 L4 50 Q0 50 0 46 Z" fill="#8e1b1b"/><rect x="0" y="26" width="26" height="13" fill="#f5ecd7"/><text x="13" y="36" text-anchor="middle" style="font-size:11px;fill:#8e1b1b">Vole</text></g>
+<g transform="translate(318,254)"><g class="wob"><rect x="8.5" y="0" width="9" height="5" fill="#222"/><rect x="9" y="5" width="8" height="10" fill="#2f7d32"/><path d="M0 22 Q0 15 8 15 L18 15 Q26 15 26 22 L26 46 Q26 50 22 50 L4 50 Q0 50 0 46 Z" fill="#2f7d32"/><rect x="0" y="26" width="26" height="13" fill="#f5ecd7"/><text x="13" y="36" text-anchor="middle" style="font-size:11px;fill:#2f7d32">Toad</text></g></g>
+<g transform="translate(346,254)"><rect x="8.5" y="0" width="9" height="5" fill="#222"/><rect x="9" y="5" width="8" height="10" fill="#6a3fa0"/><path d="M0 22 Q0 15 8 15 L18 15 Q26 15 26 22 L26 46 Q26 50 22 50 L4 50 Q0 50 0 46 Z" fill="#6a3fa0"/><rect x="0" y="26" width="26" height="13" fill="#f5ecd7"/><text x="13" y="36" text-anchor="middle" style="font-size:11px;fill:#6a3fa0">J5</text></g>
+<rect x="0" y="596" width="380" height="104" fill="#557f2c"/>
+<g stroke-linecap="round" stroke-width="5" stroke-dasharray="3 6"><line x1="0" y1="608" x2="380" y2="608" stroke="#6a9a38"/><line x1="4" y1="616" x2="380" y2="616" stroke="#3f6620"/><line x1="2" y1="624" x2="380" y2="624" stroke="#6a9a38"/><line x1="6" y1="632" x2="380" y2="632" stroke="#3f6620"/><line x1="0" y1="640" x2="380" y2="640" stroke="#6a9a38"/><line x1="4" y1="648" x2="380" y2="648" stroke="#3f6620"/><line x1="2" y1="656" x2="380" y2="656" stroke="#6a9a38"/><line x1="6" y1="664" x2="380" y2="664" stroke="#3f6620"/><line x1="0" y1="672" x2="380" y2="672" stroke="#6a9a38"/><line x1="4" y1="680" x2="380" y2="680" stroke="#3f6620"/><line x1="2" y1="688" x2="380" y2="688" stroke="#6a9a38"/></g>
+<rect x="50" y="466" width="90" height="132" rx="3" fill="#ececec" stroke="#bdbdbd"/>
+<rect x="56" y="472" width="78" height="120" fill="#e3f4ff"/>
+<rect x="56" y="512" width="78" height="3" fill="#b9d9ee"/><rect x="56" y="552" width="78" height="3" fill="#b9d9ee"/>
+<g><rect x="60" y="490" width="12" height="22" rx="2" fill="#c62828"/><rect x="63" y="482" width="6" height="8" fill="#c62828"/><rect x="74" y="490" width="12" height="22" rx="2" fill="#2f7d32"/><rect x="77" y="482" width="6" height="8" fill="#2f7d32"/><rect x="88" y="490" width="12" height="22" rx="2" fill="#6a3fa0"/><rect x="91" y="482" width="6" height="8" fill="#6a3fa0"/><rect x="102" y="490" width="12" height="22" rx="2" fill="#ef7d1a"/><rect x="105" y="482" width="6" height="8" fill="#ef7d1a"/><rect x="116" y="490" width="12" height="22" rx="2" fill="#8e1b1b"/><rect x="119" y="482" width="6" height="8" fill="#8e1b1b"/></g>
+<g><rect x="60" y="530" width="12" height="22" rx="2" fill="#ef7d1a"/><rect x="63" y="522" width="6" height="8" fill="#ef7d1a"/><rect x="74" y="530" width="12" height="22" rx="2" fill="#ef7d1a"/><rect x="77" y="522" width="6" height="8" fill="#ef7d1a"/><rect x="88" y="530" width="12" height="22" rx="2" fill="#c62828"/><rect x="91" y="522" width="6" height="8" fill="#c62828"/><rect x="102" y="530" width="12" height="22" rx="2" fill="#c62828"/><rect x="105" y="522" width="6" height="8" fill="#c62828"/><rect x="116" y="530" width="12" height="22" rx="2" fill="#2f7d32"/><rect x="119" y="522" width="6" height="8" fill="#2f7d32"/></g>
+<g fill="#6d1a2b"><rect x="60" y="572" width="12" height="20" rx="2"/><rect x="74" y="572" width="12" height="20" rx="2"/><rect x="88" y="572" width="12" height="20" rx="2"/><rect x="102" y="572" width="12" height="20" rx="2"/></g>
+<polygon points="50,466 20,474 20,590 50,598" fill="#d9d9d9" stroke="#bdbdbd"/>
+<g><rect x="26" y="486" width="8" height="16" rx="2" fill="#6a3fa0"/><rect x="36" y="484" width="8" height="16" rx="2" fill="#ef7d1a"/><rect x="26" y="526" width="8" height="16" rx="2" fill="#2f7d32"/><rect x="36" y="524" width="8" height="16" rx="2" fill="#c62828"/><rect x="26" y="566" width="8" height="16" rx="2" fill="#8e1b1b"/><rect x="36" y="564" width="8" height="16" rx="2" fill="#ef7d1a"/></g>
+<g stroke="#a9a9a9" stroke-width="2"><line x1="22" y1="503" x2="48" y2="499"/><line x1="22" y1="543" x2="48" y2="539"/><line x1="22" y1="583" x2="48" y2="579"/></g>
+<rect x="236" y="440" width="66" height="158" rx="3" fill="#121212" stroke="#333"/>
+<rect x="242" y="448" width="54" height="140" fill="#1c1c28"/>
+<circle class="rgb" cx="269" cy="478" r="15" fill="none" stroke-width="3"/><circle cx="269" cy="478" r="4" fill="#333"/>
+<circle class="rgb" cx="269" cy="520" r="15" fill="none" stroke-width="3"/><circle cx="269" cy="520" r="4" fill="#333"/>
+<rect class="rgbf" x="242" y="560" width="54" height="4"/>
+<path class="wag" d="M162 582 Q138 572 146 552" fill="none" stroke="#c98a4a" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="196" cy="566" rx="36" ry="34" fill="#c98a4a"/>
+<ellipse cx="196" cy="568" rx="18" ry="24" fill="#e7c08f"/>
+<rect x="180" y="572" width="11" height="26" rx="5" fill="#c98a4a"/><rect x="201" y="572" width="11" height="26" rx="5" fill="#c98a4a"/>
+<ellipse cx="185" cy="597" rx="8" ry="4" fill="#e7c08f"/><ellipse cx="207" cy="597" rx="8" ry="4" fill="#e7c08f"/>
+<g transform="rotate(15 172 492)"><ellipse cx="172" cy="508" rx="8" ry="17" fill="#8e5a2b"/></g>
+<g transform="rotate(-15 220 492)"><ellipse class="ear" cx="220" cy="508" rx="8" ry="17" fill="#8e5a2b"/></g>
+<circle cx="196" cy="508" r="27" fill="#c98a4a"/>
+<ellipse cx="196" cy="521" rx="14" ry="10" fill="#e7c08f"/>
+<g class="blink"><circle cx="186" cy="502" r="3.6" fill="#1b1b1b"/><circle cx="206" cy="502" r="3.6" fill="#1b1b1b"/></g>
+<circle cx="187" cy="501" r="1" fill="#fff"/><circle cx="207" cy="501" r="1" fill="#fff"/>
+<ellipse cx="196" cy="515" rx="5" ry="3.5" fill="#1b1b1b"/>
+<rect x="176" y="533" width="40" height="6" rx="3" fill="#c62828"/>
+<circle cx="196" cy="542" r="3.5" fill="#f2c94c"/>
+<path class="pant" d="M191 524 Q191 538 196 539 Q201 538 201 524 Z" fill="#ef6f8a"/>
+<path d="M188 523 Q196 529 204 523" fill="none" stroke="#5a3a1a" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round">
+<path d="M340 326 C 300 380, 370 420, 320 470 C 280 510, 370 540, 350 588" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M290 440 C 310 420, 360 500, 324 520 C 296 534, 304 482, 332 492 C 360 502, 360 570, 340 588" stroke="#555" stroke-width="3"/>
+<path d="M150 598 C 200 610, 240 590, 300 596" stroke="#111" stroke-width="2.5"/>
+</g>
+<rect x="296" y="584" width="66" height="12" rx="3" fill="#f0f0f0" stroke="#bbb"/>
+<rect x="300" y="587" width="7" height="6" fill="#e53935"/>
+<rect x="314" y="586" width="8" height="8" fill="#222"/><rect x="328" y="586" width="8" height="8" fill="#eee" stroke="#999"/><rect x="342" y="586" width="8" height="8" fill="#222"/>
+<g class="spark"><polygon points="346,396 349,402 356,401 350,406 353,413 346,408 340,413 342,406 336,401 343,402" fill="#ffe14d"/><line x1="356" y1="392" x2="364" y2="386" stroke="#fff6a0" stroke-width="2"/><line x1="352" y1="414" x2="360" y2="420" stroke="#fff6a0" stroke-width="2"/><circle cx="362" cy="404" r="1.8" fill="#ffb300"/></g>
+<line x1="0" y1="599" x2="380" y2="599" stroke="#6a9a38" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="80" y="640" width="220" height="34" rx="4" fill="#2a1a0e"/>
+<text x="190" y="661" text-anchor="middle" style="font-size:12px;fill:#ffd9a8">Tap a bottle. We dare you.</text>
+</svg>

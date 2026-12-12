@@ -1,0 +1,42 @@
+# Docker is optional. With Node 22+ installed locally you can run the npm
+# scripts directly. See README.md.
+#
+#   docker compose up dev                       # dev server -> http://localhost:5173
+#   docker compose run --rm node npm install    # any one-off npm command
+#   docker compose run --rm node npm run build  # static site -> dist/
+#   docker compose run --rm test                # Playwright smoke test + screenshots
+
+x-app: &app
+  working_dir: /app
+  environment:
+    - NPM_CONFIG_UPDATE_NOTIFIER=false
+  volumes:
+    - .:/app
+
+services:
+  dev:
+    <<: *app
+    image: node:24-bookworm-slim
+    user: node
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - '127.0.0.1:5173:5173'
+
+  node:
+    <<: *app
+    image: node:24-bookworm-slim
+    user: node
+    profiles: [tools]
+
+  test:
+    <<: *app
+    # Keep this tag in step with @playwright/test in package.json.
+    image: mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION:-1.65.2}-noble
+    # uid 1000 matches the node image's user, so both containers can write the
+    # same files (node_modules, test-results) on a Linux host.
+    user: '1000:1000'
+    profiles: [tools]
+    environment:
+      - NPM_CONFIG_UPDATE_NOTIFIER=false
+      - CI=1
+    command: npx playwright test

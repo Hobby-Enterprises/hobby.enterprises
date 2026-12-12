@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="380" height="700" viewBox="0 0 380 700" role="img"><title>Hobby Hot Sauce mobile homepage concept v15</title><desc>Photo wood-paneled wall, black standing desk with plywood top, office-style monitor on a cardboard riser split between Wikipedia and Hobby Games, Hobby cap, tipped sauce bottle, open mini fridge, dog, RGB PC, cables, sparking outlet, baseboard heater, dark green carpet.</desc>
+<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="0.45" stop-color="#000" stop-opacity="0.05"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<style>text{font-family:system-ui,sans-serif}</style>
+<image href="wall-paneling.jpg" x="0" y="0" width="380" height="600" preserveAspectRatio="none"/>
+<rect x="0" y="0" width="380" height="600" fill="url(#shade)"/>
+
+
+<rect x="70" y="26" width="240" height="60" rx="8" fill="#24160b" stroke="#ff8a1f" stroke-width="2"/>
+<circle cx="80" cy="36" r="2.5" fill="#bbb"/><circle cx="300" cy="36" r="2.5" fill="#bbb"/>
+<text x="190" y="60" text-anchor="middle" style="font-family:Georgia,serif;font-size:22px;font-weight:500;fill:#ff6a1f">Hobby Hot Sauce</text>
+<text x="190" y="77" text-anchor="middle" style="font-size:11px;fill:#ffd9a8">small batch. big mess.</text>
+<ellipse cx="340" cy="398" rx="12" ry="7" fill="#3b2412" opacity="0.6"/>
+<rect x="318" y="400" width="22" height="34" rx="3" fill="#efe6cf" stroke="#a89c80"/>
+<rect x="324" y="420" width="2" height="6" fill="#555"/><rect x="332" y="420" width="2" height="6" fill="#555"/>
+<rect x="321" y="405" width="16" height="10" rx="2" fill="#222"/>
+<g fill="none" stroke-linecap="round">
+<path d="M130 327 C 110 380, 160 400, 120 466" stroke="#222" stroke-width="3"/>
+<path d="M200 327 C 210 380, 150 360, 160 420 C 170 470, 120 440, 140 470" stroke="#111" stroke-width="3"/>
+<path d="M260 327 C 330 340, 250 380, 300 400 S 340 380, 329 410" stroke="#333" stroke-width="3"/>
+<path d="M290 327 C 380 360, 280 420, 340 450 C 390 480, 300 520, 330 560 C 345 580, 320 590, 318 590" stroke="#e5e5e5" stroke-width="2.5"/>
+</g>
+<rect x="26" y="327" width="14" height="262" fill="#161616"/><rect x="340" y="327" width="14" height="262" fill="#161616"/>
+<rect x="16" y="584" width="34" height="9" rx="3" fill="#101010"/><rect x="330" y="584" width="34" height="9" rx="3" fill="#101010"/>
+<rect x="18" y="320" width="344" height="8" fill="#161616"/>
+<polygon points="14,300 366,300 376,310 4,310" fill="#dcbd90"/>
+<g stroke="#c9a676" stroke-width="0.8" fill="none"><path d="M30 303 Q120 301 200 304 T 360 303"/><path d="M60 307 Q150 305 240 307 T 368 306"/></g>
+<rect x="4" y="310" width="372" height="10" fill="#c9a574"/>
+<g stroke="#9e7b4d" stroke-width="0.8"><line x1="4" y1="313" x2="376" y2="313"/><line x1="4" y1="316.5" x2="376" y2="316.5"/></g>
+
+
+<image href="monitor-cutout.png" x="6.2" y="105.2" width="367.5" height="195.8" preserveAspectRatio="none"/>
+<image href="hobbypedia-screen.png" x="20.4" y="116.5" width="170.0" height="128.2" preserveAspectRatio="xMidYMid slice"/>
+<g transform="translate(190.4,116.5) scale(1.328,0.971) translate(-190,-118)">
+<rect x="190" y="118" width="128" height="132" fill="#20123f"/>
+<text x="254" y="136" text-anchor="middle" style="font-size:12px;fill:#ffd23f;font-family:monospace">Hobby Games</text>
+<g fill="#e53935"><rect x="243" y="164" width="6" height="6"/><rect x="249" y="164" width="6" height="6"/><rect x="237" y="170" width="6" height="6"/><rect x="243" y="170" width="6" height="6"/><rect x="249" y="170" width="6" height="6"/><rect x="255" y="170" width="6" height="6"/><rect x="243" y="176" width="6" height="6"/><rect x="249" y="176" width="6" height="6"/><rect x="255" y="176" width="6" height="6"/><rect x="249" y="182" width="6" height="6"/><rect x="255" y="182" width="6" height="6"/><rect x="261" y="188" width="6" height="6"/></g>
+<g fill="#43c45a"><rect x="249" y="158" width="6" height="6"/><rect x="255" y="152" width="6" height="6"/><rect x="196" y="214" width="116" height="6"/></g>
+<rect x="243" y="170" width="3" height="3" fill="#fff"/>
+<text x="254" y="240" text-anchor="middle" style="font-size:11px;fill:#ffffff;font-family:monospace">press start</text>
+</g>
+<rect x="189.9" y="116.5" width="1" height="128.2" fill="#000"/>
+<ellipse cx="168" cy="311" rx="97" ry="2.5" fill="#000" opacity="0.35"/>
+<image href="keyboard-cutout.png" x="72" y="288" width="192" height="24"/>
+<ellipse cx="298" cy="311.5" rx="15" ry="2" fill="#000" opacity="0.35"/>
+<image href="mouse-cutout.png" x="282" y="288" width="32.4" height="26"/>
+
+
+
+<path d="M286 336 Q298 304 312 336" fill="none" stroke="#1b1b1b" stroke-width="3.5"/>
+<ellipse cx="286" cy="340" rx="7" ry="9" fill="#1b1b1b"/><ellipse cx="312" cy="340" rx="7" ry="9" fill="#1b1b1b"/>
+<image href="carpet-shag.jpg" x="0" y="594" width="380" height="150" preserveAspectRatio="none"/>
+<rect x="0" y="594" width="380" height="8" fill="#000" opacity="0.35"/><rect x="0" y="594" width="380" height="3" fill="#000" opacity="0.35"/>
+
+<ellipse cx="71" cy="612" rx="44" ry="4" fill="#000" opacity="0.45"/><image href="pc-cutout.png" x="31.4" y="460.0" width="79.3" height="152"/>
+
+<g fill="none" stroke-linecap="round">
+<path d="M330 345 C 300 380, 370 420, 320 470 C 280 510, 370 540, 350 588" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M290 440 C 310 420, 360 500, 324 520 C 296 534, 304 482, 332 492 C 360 502, 360 570, 340 588" stroke="#555" stroke-width="3"/>
+<path d="M150 598 C 200 610, 240 590, 300 596" stroke="#111" stroke-width="2.5"/>
+</g>
+
+<g><polygon points="346,396 349,402 356,401 350,406 353,413 346,408 340,413 342,406 336,401 343,402" fill="#ffe14d"/><line x1="356" y1="392" x2="364" y2="386" stroke="#fff6a0" stroke-width="2"/><line x1="352" y1="414" x2="360" y2="420" stroke="#fff6a0" stroke-width="2"/><circle cx="362" cy="404" r="1.8" fill="#ffb300"/></g>
+
+<ellipse cx="236" cy="619" rx="60" ry="4" fill="#000" opacity="0.5"/>
+<image href="fridge-cutout.png" x="185.0" y="432.7" width="210" height="225.4"/>
+<ellipse cx="156" cy="626" rx="40" ry="4.5" fill="#000" opacity="0.4"/>
+<image href="dog-cutout.png" x="112.4" y="436.0" width="85.1" height="192"/>
+<rect x="8" y="648" width="180" height="32" rx="4" fill="#2a1a0e"/>
+<text x="98" y="668" text-anchor="middle" style="font-size:12px;fill:#ffd9a8">Tap a bottle. We dare you.</text>
+</svg>

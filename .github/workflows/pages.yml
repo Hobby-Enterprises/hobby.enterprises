@@ -1,0 +1,92 @@
+# Builds the Hobby Hot Sauce site from sauce-src/ and publishes the whole of hobby.enterprises.
+#
+# - Every pull request: lint, build and test the sauce site (nothing is published).
+# - Every push to main: the same, then publish to GitHub Pages.
+#
+# Publishing needs Settings → Pages → Build and deployment → Source set to "GitHub Actions".
+# The published site is this repo as it is (games/, assets/, enterprises/, the 3D sauce pages,
+# CNAME...), with the sauce site freshly built from sauce-src/ at the top level.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time; a newer push replaces a waiting one, but never cancels one in progress.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sauce-src
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sauce-src/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Put the site together
+        working-directory: .
+        run: |
+          mkdir _site
+          # Everything in the repo except the source, the workflow and the sauce site's
+          # committed build output (it's rebuilt from source just above)...
+          rsync -a ./ _site/ \
+            --exclude .git --exclude .github --exclude _site --exclude sauce-src \
+            --exclude /index.html --exclude /shop.html --exclude /boring.html \
+            --exclude /favicon.svg --exclude /sauce-assets
+          # ...plus the fresh build at the top level.
+          cp -r sauce-src/dist/. _site/
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  test:
+    runs-on: ubuntu-latest
+    container:
+      # Keep in step with @playwright/test in sauce-src/package.json.
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+    defaults:
+      run:
+        working-directory: sauce-src
+    env:
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npx playwright test
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a1a0c" />
+    <meta name="description" content="Hobby Hot Sauce shop: small-batch sauces and bundles." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Shop · Hobby Hot Sauce</title>
+  </head>
+  <body class="shop-page">
+    <header class="shop-header">
+      <a class="shop-back" href="./index.html">‹ The room</a>
+      <a class="shop-brand" href="./shop.html">Hobby Hot Sauce</a>
+      <button type="button" class="cart-button" aria-label="Cart, 0 items">
+        <svg viewBox="0 0 28 24" width="26" height="22" aria-hidden="true">
+          <path
+            d="M1 2H5L8 16H23L26 6H6.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="10" cy="20.5" r="2" fill="currentColor" />
+          <circle cx="21" cy="20.5" r="2" fill="currentColor" />
+        </svg>
+        <span class="cart-count" hidden>0</span>
+      </button>
+    </header>
+    <main class="shop-main">
+      <section class="shop-hero">
+        <h1>The Hobby Shop</h1>
+        <p>Small batch, big mess. Made once a year in Glen Arm, Maryland.</p>
+        <p class="shop-how">
+          Add sauces to your cart and we'll write up a message for you to send us on Instagram.
+        </p>
+        <p class="shop-note" id="prices-note" hidden></p>
+      </section>
+      <section aria-labelledby="bundles-h">
+        <h2 id="bundles-h">Bundles</h2>
+        <ul class="product-grid" id="bundle-grid"></ul>
+      </section>
+      <section aria-labelledby="sauces-h">
+        <h2 id="sauces-h">2026 Sauces</h2>
+        <ul class="product-grid" id="sauce-grid"></ul>
+      </section>
+      <section aria-labelledby="vault-h">
+        <h2 id="vault-h">From the Vault</h2>
+        <p class="section-note">
+          Hot sauce ages like a fine wine, so don't be scared by the age. Shelf stable for the AI
+          revolution.
+        </p>
+        <ul class="product-grid" id="vault-grid"></ul>
+      </section>
+    </main>
+    <footer class="shop-footer">
+      <a href="./index.html">Back to the room</a>
+    </footer>
+    <noscript
+      ><p class="noscript">
+        The shop needs JavaScript. <a href="./boring.html">Here's the plain version.</a>
+      </p></noscript
+    >
+    <script type="module" src="./src/shop/main.ts"></script>
+  </body>
+</html>

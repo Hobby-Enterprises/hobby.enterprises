@@ -193,7 +193,7 @@ test('the Buy Sauce frame goes to the shop, and the hint bounces on load', async
 
 test('shop: add a sauce and a bundle, then checkout says DM on Instagram', async ({ page }) => {
   await page.goto('./shop.html');
-  await expect(page.locator('[data-id="vole"] .hurry')).toBeVisible(); // fewer than 20 left
+  await expect(page.locator('[data-id="toad"] .hurry')).toBeVisible(); // fewer than 20 left
   await expect(page.locator('[data-id="oops"] .hurry')).toHaveCount(0);
   await page.locator('[data-id="tube-man"]').click();
   await page.locator('#p-tube-man').getByText('5 oz').click();
@@ -277,13 +277,26 @@ test('shop: the Big 2026 Lineup comes with a free Shit My Ass', async ({ page })
   await page.goto('./shop.html');
   await page.locator('[data-id="lineup-2026"]').click();
   const pageEl = page.locator('#p-lineup-2026');
-  await expect(pageEl.locator('.pp-price')).toContainText('$42');
+  await expect(pageEl.locator('.pp-price')).toContainText('$39');
   await expect(pageEl.locator('.pp-list li').last()).toContainText('FREE');
   await pageEl.getByRole('button', { name: 'Add to cart' }).click();
   await pageEl.locator('.overlay-close').click();
   await page.locator('.cart-button').click();
   await page.getByRole('button', { name: 'Checkout' }).click();
   await expect(page.locator('.order-text')).toContainText(
-    '1 x The Big 2026 Lineup for Sauceaholics bundle: $42',
+    '1 x The Big 2026 Lineup for Sauceaholics bundle: $39',
   );
+});
+
+test('shop: the sold-out 2026 Vole shows but cannot be added to the cart', async ({ page }) => {
+  await page.goto('./shop.html');
+  await expect(page.locator('[data-id="vole"]')).toContainText('Sold out');
+  await page.locator('[data-id="vole"]').click();
+  const vole = page.locator('#p-vole');
+  await expect(vole.getByRole('button', { name: 'Sold out' })).toBeDisabled();
+  await expect(vole.locator('input[type="radio"]')).toBeDisabled();
+  // the bundles that had it now have the 2024 Vole
+  await vole.locator('.overlay-close').click();
+  await page.locator('[data-id="lineup-2026"]').click();
+  await expect(page.locator('#p-lineup-2026 .pp-list')).toContainText('Vole ’24');
 });

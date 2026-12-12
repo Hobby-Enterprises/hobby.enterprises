@@ -27,7 +27,10 @@ const priceRange = (s: ShopSauce) => {
   const hi = Math.max(...p);
   return lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`;
 };
-const isLimited = (s: ShopSauce) => s.sizes.some((z) => z.limited);
+const isLimited = (s: ShopSauce) => s.sizes.some((z) => z.limited && !z.soldOut);
+/** The biggest size still in stock (picked by default on the sauce page), or -1. */
+const lastInStock = (s: ShopSauce) => s.sizes.findLastIndex((z) => !z.soldOut);
+const isSoldOut = (s: ShopSauce) => s.sizes.every((z) => z.soldOut);
 const priceOf = (id: string, size: string) =>
   byId.get(id)!.sizes.find((z) => z.size === size)?.price ?? 0;
 const HURRY = 'Hurry! Limited quantities available';
@@ -118,9 +121,10 @@ function card(opts: {
   tint: string;
   tag?: string;
   hurry?: boolean;
+  soldOut?: boolean;
 }): HTMLLIElement {
   const li = document.createElement('li');
-  li.className = 'product';
+  li.className = opts.soldOut ? 'product is-sold-out' : 'product';
   li.style.setProperty('--tint', opts.tint);
   li.innerHTML = `
     <button type="button" class="product-open" data-id="${opts.id}">
@@ -128,7 +132,7 @@ function card(opts: {
       <span class="product-name">${esc(opts.name)}</span>
       <span class="product-sub">${opts.sub}</span>
       <span class="product-price">${opts.price}</span>
-      ${opts.hurry ? `<span class="hurry">🔥 Hurry! Limited quantities</span>` : ''}
+      ${opts.soldOut ? `<span class="sold-out">Sold out</span>` : opts.hurry ? `<span class="hurry">🔥 Hurry! Limited quantities</span>` : ''}
     </button>`;
   return li;
 }
@@ -183,12 +187,12 @@ function saucePage(s: ShopSauce): Overlay {
       <div class="pp-info">
         ${sauce ? `<p class="pp-heat">${heatPeppers(sauce.heat)}</p>` : `<p class="pp-year">From the ${s.year} batch</p>`}
         <p>${esc(desc)}</p>
-        ${isLimited(s) ? `<p class="hurry hurry-big">🔥 ${HURRY}</p>` : ''}
+        ${isSoldOut(s) ? `<p class="sold-out sold-out-big">Sold out. Check the bundles and the vault for what's left.</p>` : isLimited(s) ? `<p class="hurry hurry-big">🔥 ${HURRY}</p>` : ''}
         <fieldset class="sizes"><legend>Size</legend>
           ${s.sizes
             .map(
               (z, i) =>
-                `<label><input type="radio" name="size-${s.id}" value="${z.size}"${i === s.sizes.length - 1 ? ' checked' : ''} /><span>${z.size}${z.bottle ? `<small>${z.bottle}</small>` : ''}<b>${money(z.price)}</b>${z.limited ? '<em>Limited</em>' : ''}</span></label>`,
+                `<label><input type="radio" name="size-${s.id}" value="${z.size}"${z.soldOut ? ' disabled' : i === lastInStock(s) ? ' checked' : ''} /><span>${z.size}${z.bottle ? `<small>${z.bottle}</small>` : ''}<b>${money(z.price)}</b>${z.soldOut ? '<em>Sold out</em>' : z.limited ? '<em>Limited</em>' : ''}</span></label>`,
             )
             .join('')}
         </fieldset>
@@ -212,6 +216,11 @@ function saucePage(s: ShopSauce): Overlay {
     qty.reset();
     addedFlash(add);
   });
+  if (isSoldOut(s)) {
+    add.disabled = true;
+    add.textContent = 'Sold out';
+    qty.el.hidden = true;
+  }
   o.body.querySelector('.pp-buy')!.append(qty.el, add);
   // With two bottles in the picture, the one for the chosen size stands out.
   const showSize = () => {
@@ -424,6 +433,7 @@ const sauceCard = (s: ShopSauce) =>
     art: bottlesImg(sauceBottles(s)),
     tint: s.color,
     hurry: isLimited(s),
+    soldOut: isSoldOut(s),
   });
 document
   .getElementById('sauce-grid')!

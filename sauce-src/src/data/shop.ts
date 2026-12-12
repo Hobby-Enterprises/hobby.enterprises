@@ -29,6 +29,8 @@ export interface ShopSize {
   photo?: string;
   /** Fewer than 20 left: show "Hurry, limited quantities". */
   limited?: boolean;
+  /** None left: shown, but can't be added to the cart. */
+  soldOut?: boolean;
 }
 
 export interface ShopSauce {
@@ -77,7 +79,8 @@ export const shopSauces: ShopSauce[] = [
     color: '#d9381e',
     cap: '#f58a3c',
     photo: 'vole',
-    sizes: [{ size: '8 oz', price: 10, limited: true, bottle: 'swing top', photo: 'vole-8oz' }],
+    // The 2026 Vole sold out (2026-12-12); the bundles that had it now have the 2024 Vole.
+    sizes: [{ size: '8 oz', price: 10, soldOut: true, bottle: 'swing top', photo: 'vole-8oz' }],
   },
   {
     id: 'toad',
@@ -192,38 +195,38 @@ export const bundles: Bundle[] = [
     slug: 'lineup-2026',
     name: 'The Big 2026 Lineup for Sauceaholics',
     tag: '+ FREE SMA',
-    note: 'All five 2026 sauces, in the big 8 oz swing-top bottle where there is one.',
+    note: 'All five 2026 sauces, in the big 8 oz swing-top bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead.',
     items: [
       { id: 'tube-man', size: '8 oz' },
-      { id: 'vole', size: '8 oz' },
+      { id: 'vole-2024', size: '5 oz' },
       { id: 'toad', size: '8 oz' },
       { id: 'oops', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
       { id: 'sma-2024', size: '3.5 oz', free: true },
     ],
-    price: 42,
+    price: 39,
   },
   {
     slug: 'modest-lineup-2026',
     name: 'The Modest 2026 Lineup',
     tag: '+ FREE SMA',
-    note: 'All five 2026 sauces, in the small bottle where there is one. Vole only comes in the 8 oz swing top.',
+    note: 'All five 2026 sauces, in the small bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead.',
     items: [
       { id: 'tube-man', size: '5 oz' },
-      { id: 'vole', size: '8 oz' },
+      { id: 'vole-2024', size: '5 oz' },
       { id: 'toad', size: '5 oz' },
       { id: 'oops', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
       { id: 'sma-2024', size: '3.5 oz', free: true },
     ],
-    price: 34,
+    price: 31,
   },
   {
     // Was "2026 5 oz Core Sampler"; the slug stays so carts and links keep working.
     slug: 'core-sampler-2026',
     name: 'The No Flip 2026 Lineup',
     tag: 'No swing tops',
-    note: 'Every 2026 sauce that comes in a small bottle, so no swing tops (that means no Vole).',
+    note: 'Every 2026 sauce that comes in a small bottle, so no swing tops.',
     items: [
       { id: 'tube-man', size: '5 oz' },
       { id: 'toad', size: '5 oz' },
@@ -233,25 +236,27 @@ export const bundles: Bundle[] = [
     price: 25,
   },
   {
+    // Was "2026 8 oz Trio" with the 2026 Vole, which sold out.
     slug: 'trio-2026',
-    name: '2026 8 oz Trio',
+    name: 'Swing Tops + Vintage Vole',
     tag: 'Sampler',
+    note: 'Tube Man and Toad in the big 8 oz swing tops, plus the 2024 Vole (the 2026 Vole sold out).',
     items: [
       { id: 'tube-man', size: '8 oz' },
-      { id: 'vole', size: '8 oz' },
       { id: 'toad', size: '8 oz' },
+      { id: 'vole-2024', size: '5 oz' },
     ],
-    price: 29,
+    price: 26,
   },
   {
     slug: 'heat-seeker-duo',
     name: 'Heat Seeker Duo',
     tag: 'Variety',
     items: [
-      { id: 'vole', size: '8 oz' },
+      { id: 'vole-2024', size: '5 oz' },
       { id: 'sma-2024', size: '3.5 oz' },
     ],
-    price: 12,
+    price: 10,
   },
   {
     slug: 'juice-flight',

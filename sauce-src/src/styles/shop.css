@@ -403,6 +403,9 @@ body.shop-page {
   gap: 0.6rem;
   align-items: center;
 }
+.qty[hidden] {
+  display: none;
+}
 .qty {
   display: flex;
   align-items: center;
@@ -561,6 +564,38 @@ body.shop-page {
   font-weight: 700;
   color: #c2410c;
   animation: hurry-pulse 1.6s ease-in-out infinite;
+}
+.sold-out {
+  display: block;
+  margin: 0.35rem 0.8rem 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b5a48;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sold-out-big {
+  margin: 0 0 0.9rem !important;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: #efe6d6;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.product.is-sold-out .product-art {
+  filter: grayscale(0.7);
+  opacity: 0.7;
+}
+.product.is-sold-out .product-price {
+  text-decoration: line-through;
+}
+.sizes input:disabled + span {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .hurry-big {
   margin: 0 0 0.9rem !important;

@@ -17,10 +17,13 @@ for (const path of ['./', './boring.html']) {
   });
 }
 
-test('boring version lists every sauce and the sign-up link', async ({ page }) => {
+test('boring version lists every sauce and links to the shop', async ({ page }) => {
   await page.goto('./boring.html');
   for (const name of ['Tube Man', 'Vole 2X Spicy', 'Toad', 'Oops', 'J5']) {
     await expect(page.getByText(name, { exact: true })).toBeVisible();
   }
-  await expect(page.getByRole('link', { name: /Sign up/ })).toHaveAttribute('href', /docs\.google/);
+  await expect(page.getByRole('link', { name: /Hobby shop/ })).toHaveAttribute(
+    'href',
+    './shop.html',
+  );
 });

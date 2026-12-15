@@ -1,4 +1,3 @@
-import { party } from '../data/party';
 import { PLACEHOLDER, type Sauce } from '../data/sauces';
 import { createOverlay, type Overlay } from './dialog';
 
@@ -35,7 +34,7 @@ function build(sauce: Sauce): Overlay {
           <dt>Heat</dt><dd>${missing(sauce.heat)}</dd>
           <dt>Sizes</dt><dd>${sauce.sizes.join(', ')}</dd>
         </dl>
-        <p class="sauce-get">Get some at the Hobby Party, ${party.date.replace(/^\w+, /, '')}.</p>
+        <p class="sauce-get"><a href="./shop.html">Get some in the Hobby shop</a>.</p>
       </div>
     </div>`;
   return o;

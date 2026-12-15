@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="group" aria-labelledby="scene-title" aria-describedby="scene-desc" class="room">
   <title id="scene-title">Hobby Hot Sauce: the office</title>
-  <desc id="scene-desc">A cluttered home office with wood-paneled walls and green shag carpet. A window behind the desk shows a red wacky waving inflatable tube man flailing in the yard. A standing desk holds a monitor split between a Hobbypedia page about the Hobby Party and a Hobby Games screen. Under the desk: a beige computer tower, Dirt the dog, and an open mini fridge packed with hot sauce, next to a sparking wall outlet.</desc>
+  <desc id="scene-desc">A cluttered home office with wood-paneled walls and green shag carpet. A window behind the desk shows a red wacky waving inflatable tube man flailing in the yard. A standing desk holds a monitor split between a Hobbypedia page about the Hobby 2026 sauces and a Hobby Games screen. Under the desk: a beige computer tower, Dirt the dog, and an open mini fridge packed with hot sauce, next to a sparking wall outlet.</desc>
 
   <defs>
     <linearGradient id="wall-shade" x1="0" y1="0" x2="0" y2="1">
@@ -228,7 +228,7 @@
     <g id="monitor">
       <image href="./sauce-assets/monitor-cutout.webp" x="6.2" y="105.2" width="367.5" height="195.8" preserveAspectRatio="none"/>
       <g id="monitor-wiki">
-        <image href="./sauce-assets/hobbypedia-screen-small.webp" x="20.4" y="116.5" width="170" height="128.2" preserveAspectRatio="xMidYMid slice"/>
+        <image href="./sauce-assets/hobbypedia-2026-sauces-small.webp" x="20.4" y="116.5" width="170" height="128.2" preserveAspectRatio="xMidYMid slice"/>
       </g>
       <g id="monitor-games">
         <g transform="translate(190.4,116.5) scale(1.328,0.971) translate(-190,-118)">

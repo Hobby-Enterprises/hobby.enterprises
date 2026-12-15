@@ -50,8 +50,14 @@ const images = [
     quality: 84,
   })),
   { src: 'hobbypedia-screen.png', lossless: true },
-  // Small copy shown on the monitor in the scene.
-  { src: 'hobbypedia-screen.png', out: 'hobbypedia-screen-small', quality: 85, maxWidth: 640 },
+  // Small copy shown on the monitor in the scene: the "Hobby 2026 Sauces" article (a 1000 px wide
+  // screenshot of its draft page). The Hobby Party page above stays in the article's Release section.
+  {
+    src: 'hobbypedia-2026-sauces.png',
+    out: 'hobbypedia-2026-sauces-small',
+    quality: 85,
+    maxWidth: 640,
+  },
   // The real 2026 labels (from the Hobby label archive): the whole label for the sauce cards, and
   // its mascot box (extract, in label pixels) for the small bottles in the scene.
   { src: 'labels/tube-man.webp', out: 'labels/tube-man', quality: 82, maxWidth: 900 },

@@ -29,7 +29,7 @@ export interface ShopSize {
   photo?: string;
   /** Fewer than 20 left: show "Hurry, limited quantities". */
   limited?: boolean;
-  /** None left: shown, but can't be added to the cart. */
+  /** None left: shown, but can't be added to the cart (nor can any bundle with it). */
   soldOut?: boolean;
 }
 
@@ -62,13 +62,8 @@ export const shopSauces: ShopSauce[] = [
     photo: 'tube-man',
     sizes: [
       { size: '5 oz', price: 10, limited: true, bottle: 'woozy' },
-      {
-        size: '8 oz',
-        price: 15,
-        limited: true,
-        bottle: 'swing top',
-        photo: 'tube-man-8oz',
-      },
+      // The 8 oz sold out (2026-12-15), so the bundles with it are sold out too.
+      { size: '8 oz', price: 15, soldOut: true, bottle: 'swing top', photo: 'tube-man-8oz' },
     ],
   },
   {
@@ -92,6 +87,7 @@ export const shopSauces: ShopSauce[] = [
     photo: 'toad',
     sizes: [
       { size: '5 oz', price: 7, limited: true, bottle: 'woozy' },
+      // Only a few 8 oz left (2026-12-15): sold on its own only, never in a bundle.
       { size: '8 oz', price: 10, limited: true, bottle: 'swing top', photo: 'toad-8oz' },
     ],
   },

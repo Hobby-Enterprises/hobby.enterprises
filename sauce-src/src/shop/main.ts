@@ -20,9 +20,10 @@ const byId = new Map(shopSauces.map((s) => [s.id, s]));
 const esc = (v: string) =>
   v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const info = (s: ShopSauce): Sauce | undefined => (s.sauce ? sauceInfo.get(s.sauce) : undefined);
-/** "$10–$15" when a sauce comes in more than one price, else "$7". */
+/** "$10–$15" when a sauce comes in more than one price, else "$7" (sizes in stock only). */
 const priceRange = (s: ShopSauce) => {
-  const p = s.sizes.map((z) => z.price);
+  const inStock = s.sizes.filter((z) => !z.soldOut);
+  const p = (inStock.length ? inStock : s.sizes).map((z) => z.price);
   const lo = Math.min(...p);
   const hi = Math.max(...p);
   return lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`;
@@ -31,6 +32,9 @@ const isLimited = (s: ShopSauce) => s.sizes.some((z) => z.limited && !z.soldOut)
 /** The biggest size still in stock (picked by default on the sauce page), or -1. */
 const lastInStock = (s: ShopSauce) => s.sizes.findLastIndex((z) => !z.soldOut);
 const isSoldOut = (s: ShopSauce) => s.sizes.every((z) => z.soldOut);
+/** A bundle is sold out when any bottle in it is. */
+const bundleSoldOut = (b: Bundle) =>
+  b.items.some((it) => byId.get(it.id)!.sizes.find((z) => z.size === it.size)?.soldOut);
 const priceOf = (id: string, size: string) =>
   byId.get(id)!.sizes.find((z) => z.size === size)?.price ?? 0;
 const HURRY = 'Hurry! Limited quantities available';
@@ -256,7 +260,7 @@ function bundlePage(b: Bundle): Overlay {
       <div class="pp-art pp-bundle">${bottlesImg(bundleBottles(b))}</div>
       <div class="pp-info">
         <p class="pp-price">${money(b.price)}${retail > b.price ? ` <s>${money(retail)}</s> <span class="save">Save ${money(retail - b.price)}</span>` : ''}</p>
-        ${b.note ? `<p class="pp-note">${esc(b.note)}</p>` : ''}
+        ${bundleSoldOut(b) ? `<p class="sold-out sold-out-big">Sold out. Check the other bundles for what's left.</p>` : b.note ? `<p class="pp-note">${esc(b.note)}</p>` : ''}
         <p class="pp-size">${bottleCount(b)}:</p>
         <ul class="pp-list">${b.items
           .map((it, k) => {
@@ -285,6 +289,11 @@ function bundlePage(b: Bundle): Overlay {
     qty.reset();
     addedFlash(add);
   });
+  if (bundleSoldOut(b)) {
+    add.disabled = true;
+    add.textContent = 'Sold out';
+    qty.el.hidden = true;
+  }
   o.body.querySelector('.pp-buy')!.append(qty.el, add);
   return o;
 }
@@ -421,6 +430,7 @@ const bundleCard = (b: Bundle) => {
     art: bottlesImg(bundleBottles(b)),
     tint: list[0]?.color ?? '#d7261e',
     tag: b.tag,
+    soldOut: bundleSoldOut(b),
   });
 };
 document.getElementById('bundle-grid')!.append(...bundles.filter((b) => !b.vault).map(bundleCard));

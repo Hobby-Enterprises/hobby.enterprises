@@ -215,7 +215,7 @@ export const bundles: Bundle[] = [
       { id: 'j5', size: '5 oz' },
       { id: 'sma-2024', size: '3.5 oz', free: true },
     ],
-    price: 31,
+    price: 33,
   },
   {
     // Was "2026 5 oz Core Sampler"; the slug stays so carts and links keep working.

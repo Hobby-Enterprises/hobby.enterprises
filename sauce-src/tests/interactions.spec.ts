@@ -288,13 +288,13 @@ test('shop: the Modest 2026 Lineup comes with a free Shit My Ass', async ({ page
   await page.goto('./shop.html');
   await page.locator('[data-id="modest-lineup-2026"]').click();
   const pageEl = page.locator('#p-modest-lineup-2026');
-  await expect(pageEl.locator('.pp-price')).toContainText('$31');
+  await expect(pageEl.locator('.pp-price')).toContainText('$33');
   await expect(pageEl.locator('.pp-list li').last()).toContainText('FREE');
   await pageEl.getByRole('button', { name: 'Add to cart' }).click();
   await pageEl.locator('.overlay-close').click();
   await page.locator('.cart-button').click();
   await page.getByRole('button', { name: 'Checkout' }).click();
-  await expect(page.locator('.order-text')).toContainText('1 x The Modest 2026 Lineup bundle: $31');
+  await expect(page.locator('.order-text')).toContainText('1 x The Modest 2026 Lineup bundle: $33');
 });
 
 test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never in a bundle', async ({

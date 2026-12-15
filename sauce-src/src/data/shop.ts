@@ -248,8 +248,10 @@ export const bundles: Bundle[] = [
     slug: 'heat-seeker-duo',
     name: 'Heat Seeker Duo',
     tag: 'Variety',
+    // Was the 2024 Vole + SMA; the 2024 Vole isn't hot enough for it (2026-12-15).
+    note: 'The two hottest sauces we have left: this year’s Oops and the superhot Shit My Ass.',
     items: [
-      { id: 'vole-2024', size: '5 oz' },
+      { id: 'oops', size: '5 oz' },
       { id: 'sma-2024', size: '3.5 oz' },
     ],
     price: 10,

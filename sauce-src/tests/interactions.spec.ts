@@ -343,3 +343,13 @@ test('shop: the sold-out 2026 Vole shows but cannot be added to the cart', async
   await page.locator('[data-id="lineup-2026"]').click();
   await expect(page.locator('#p-lineup-2026 .pp-list')).toContainText('Vole ’24');
 });
+
+test('shop: the Heat Seeker Duo is Oops and Shit My Ass', async ({ page }) => {
+  await page.goto('./shop.html');
+  await page.locator('[data-id="heat-seeker-duo"]').click();
+  const duo = page.locator('#p-heat-seeker-duo');
+  await expect(duo.locator('.pp-price')).toContainText('$10');
+  await expect(duo.locator('.pp-list li')).toHaveCount(2);
+  await expect(duo.locator('.pp-list li').first()).toContainText('Oops');
+  await expect(duo.locator('.pp-list li').last()).toContainText('Shit My Ass');
+});

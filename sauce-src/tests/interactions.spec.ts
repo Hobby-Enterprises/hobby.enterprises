@@ -3,18 +3,29 @@ import { expect, test } from '@playwright/test';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test('Hobbypedia opens from the monitor, has the sign-up link, and closes with Esc', async ({
+test('Hobbypedia opens the Hobby 2026 Sauces article from the monitor, and closes with Esc', async ({
   page,
 }) => {
   await page.goto('./');
   const wiki = page.getByRole('button', { name: /Hobbypedia/ });
   await wiki.click();
 
-  const dialog = page.getByRole('dialog', { name: /Hobbypedia/ });
+  const dialog = page.getByRole('dialog', { name: /Hobby 2026 Sauces/ });
   await expect(dialog).toBeVisible();
-  const signUp = dialog.getByRole('link', { name: /Sign up/ });
-  await expect(signUp).toHaveAttribute('href', /docs\.google\.com\/spreadsheets/);
-  await expect(dialog.locator('img')).toHaveJSProperty('complete', true);
+  await expect(dialog.locator('.wp-sauce')).toHaveCount(5);
+  await expect(dialog.getByRole('link', { name: /Hobby shop/ }).first()).toHaveAttribute(
+    'href',
+    './shop.html',
+  );
+  // sizes come from the shop: the 8 oz Tube Man is sold out
+  await expect(dialog.locator('.wp-sauce').first()).toContainText('8 oz swing top (sold out)');
+  // the party is past: no sign-up link, but its page is still there
+  await expect(dialog.getByRole('link', { name: /Sign up/ })).toHaveCount(0);
+  await expect(dialog.locator('.wiki-shot img')).toHaveAttribute('src', /hobbypedia-screen/);
+  // links within the article scroll it, without changing the page's address
+  await dialog.getByRole('link', { name: 'Hobby Party' }).first().click();
+  await expect(dialog.locator('#wiki-release')).toBeInViewport();
+  expect(new URL(page.url()).hash).toBe('');
   await expect(page.locator('#hint')).toHaveClass(/is-gone/);
 
   await page.keyboard.press('Escape');

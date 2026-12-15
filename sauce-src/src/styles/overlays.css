@@ -71,9 +71,181 @@
   outline-offset: 2px;
 }
 
-/* Hobbypedia */
-.party-facts p {
+/* Hobbypedia: the "Hobby 2026 Sauces" article, in a wiki look */
+.overlay.wiki .overlay-body {
+  background: #fff;
+}
+.wp {
+  color: #202122;
+  font:
+    15px/1.6 Arial,
+    Helvetica,
+    sans-serif;
+}
+/* Wiki-blue links with a faint underline, so they don't rely on color alone. */
+.wp a {
+  color: #0645ad;
+  text-decoration: underline;
+  text-decoration-color: rgb(6 69 173 / 0.35);
+  text-underline-offset: 2px;
+}
+.wp a:hover {
+  text-decoration-color: currentColor;
+}
+.wp a.cta {
+  text-decoration: none;
+}
+.wp-brand {
   margin: 0 0 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eaecf0;
+  font:
+    small-caps 400 1.5rem/1 Georgia,
+    'Times New Roman',
+    serif;
+}
+.wp-brand small {
+  display: block;
+  font:
+    italic 0.75rem/1.4 Georgia,
+    serif;
+  color: #54595d;
+}
+.wp-title,
+.wp-h2 {
+  margin: 1.4rem 0 0.5rem;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #a2a9b1;
+  font:
+    400 1.55rem/1.3 Georgia,
+    'Times New Roman',
+    serif;
+  clear: both;
+}
+.wp-title {
+  margin-top: 0;
+  font-size: 1.9rem;
+  clear: none;
+}
+.wp-h3 {
+  margin: 1rem 0 0.25rem;
+  font:
+    700 1.05rem/1.4 Arial,
+    sans-serif;
+}
+.wp-from {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: #54595d;
+}
+.wp-hatnote {
+  margin: 0 0 0.8rem;
+  padding-left: 1.6em;
+  font-style: italic;
+}
+.wp-cite {
+  color: #0645ad;
+  font-size: 0.7em;
+}
+.wp-infobox {
+  margin: 0 0 1rem;
+  padding: 6px;
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  font-size: 0.875rem;
+}
+@media (min-width: 640px) {
+  .wp-infobox {
+    float: right;
+    width: 270px;
+    margin-left: 1.2rem;
+  }
+}
+.wp-cap {
+  padding: 6px;
+  background: #eaecbf;
+  font-weight: 700;
+  text-align: center;
+}
+.wp-shelf {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 6px 0;
+  padding: 10px 2px 4px;
+  border: 1px solid #c8ccd1;
+  background: #fff;
+}
+.wp-shelf img {
+  width: auto;
+  height: 96px;
+}
+.wp-shelf-cap {
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.wp-infobox table,
+.wp-table {
+  border-collapse: collapse;
+}
+.wp-infobox table {
+  width: 100%;
+}
+.wp-infobox th,
+.wp-infobox td {
+  padding: 3px 4px;
+  border-top: 1px solid #eaecf0;
+  text-align: left;
+  vertical-align: top;
+}
+.wp-infobox th {
+  width: 42%;
+}
+.wp-sauce {
+  overflow: hidden;
+}
+.wp-sauce img {
+  float: left;
+  width: auto;
+  height: 130px;
+  margin: 4px 14px 8px 0;
+}
+.wp-sauce p {
+  margin: 0 0 0.4rem;
+}
+.wp .heat {
+  white-space: nowrap;
+}
+.wp-meta {
+  color: #54595d;
+  font-size: 0.875rem;
+}
+.wp-soldout {
+  color: #b32424;
+  font-weight: 700;
+}
+.wp-table {
+  margin: 0.5rem 0;
+  background: #f8f9fa;
+  font-size: 0.9rem;
+}
+.wp-table th,
+.wp-table td {
+  padding: 4px 8px;
+  border: 1px solid #a2a9b1;
+  text-align: left;
+}
+.wp-table th {
+  background: #eaecf0;
+}
+.wp-cats {
+  margin-top: 1.4rem;
+  padding: 6px 8px;
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  font-size: 0.8rem;
 }
 .cta {
   display: block;
@@ -87,24 +259,31 @@
   text-align: center;
   text-decoration: none;
 }
+.wp a.cta {
+  color: #fff;
+}
 .cta:hover {
   background: #8e1b1b;
 }
+@media (min-width: 640px) {
+  .wp .cta {
+    display: inline-block;
+  }
+}
 .wiki-shot {
-  margin: 0;
+  margin: 0.5rem 0;
+  max-width: 420px;
 }
 .wiki-shot img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #d8d0bd;
-  border-radius: 4px;
-  background: #fff;
+  border: 1px solid #c8ccd1;
 }
 .wiki-shot figcaption {
-  margin-top: 0.4rem;
+  margin-top: 0.3rem;
   font-size: 0.8rem;
-  color: #6b5a48;
+  color: #54595d;
 }
 
 /* Hobby Games: arcade landing page */

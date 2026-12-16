@@ -204,7 +204,7 @@ test('the Buy Sauce frame goes to the shop, and the hint bounces on load', async
 
 test('shop: add a sauce and a bundle, then checkout says DM on Instagram', async ({ page }) => {
   await page.goto('./shop.html');
-  await expect(page.locator('[data-id="toad"] .hurry')).toBeVisible(); // fewer than 20 left
+  await expect(page.locator('[data-id="tube-man"] .hurry')).toBeVisible(); // fewer than 20 left
   await expect(page.locator('[data-id="oops"] .hurry')).toHaveCount(0);
   await page.locator('[data-id="tube-man"]').click();
   await page.locator('#p-tube-man').getByText('5 oz').click();
@@ -297,7 +297,7 @@ test('shop: the Modest 2026 Lineup comes with a free Shit My Ass', async ({ page
   await expect(page.locator('.order-text')).toContainText('1 x The Modest 2026 Lineup bundle: $33');
 });
 
-test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never in a bundle', async ({
+test('shop: 8 oz Tube Man sold out, so its bundles are too; Toad is sold out and in no bundle', async ({
   page,
 }) => {
   await page.goto('./shop.html');
@@ -307,7 +307,7 @@ test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never i
     await expect(page.locator(`#p-${id}`).getByRole('button', { name: 'Sold out' })).toBeDisabled();
     await page.locator(`#p-${id} .overlay-close`).click();
   }
-  // Every bundle still for sale: no 8 oz Tube Man or 8 oz Toad
+  // Every bundle: no 8 oz Tube Man (unless sold out) and no Toad at all
   const open = page.locator(
     '#bundle-grid .product:not(.is-sold-out) .product-open, #vault-grid .product:not(.is-sold-out) .product-open',
   );
@@ -316,8 +316,15 @@ test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never i
     await page.locator(`[data-id="${id}"]`).click();
     const list = page.locator(`#p-${id} .pp-list`);
     if (await list.count()) {
-      await expect(list).not.toContainText(/Tube Man 8 oz|Toad 8 oz/);
+      await expect(list).not.toContainText(/Tube Man 8 oz/);
     }
+    await page.locator(`#p-${id} .overlay-close`).click();
+  }
+  const all = page.locator('#bundle-grid .product-open');
+  const bundleIds = await all.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.id!));
+  for (const id of bundleIds) {
+    await page.locator(`[data-id="${id}"]`).click();
+    await expect(page.locator(`#p-${id} .pp-list`)).not.toContainText(/Toad(?! ’24)/);
     await page.locator(`#p-${id} .overlay-close`).click();
   }
   // Tube Man itself: the 5 oz still sells, the 8 oz can't be picked
@@ -325,10 +332,12 @@ test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never i
   await expect(page.locator('#p-tube-man input[value="8 oz"]')).toBeDisabled();
   await expect(page.locator('#p-tube-man input[value="5 oz"]')).toBeChecked();
   await page.locator('#p-tube-man .overlay-close').click();
-  // 8 oz Toad is still for sale on its own, marked Limited
+  // Toad (2026) is sold out in both sizes
+  await expect(page.locator('[data-id="toad"]')).toContainText('Sold out');
   await page.locator('[data-id="toad"]').click();
-  await expect(page.locator('#p-toad input[value="8 oz"]')).toBeEnabled();
-  await expect(page.locator('#p-toad label', { hasText: '8 oz' })).toContainText('Limited');
+  await expect(page.locator('#p-toad input[type="radio"]')).toHaveCount(2);
+  for (const r of await page.locator('#p-toad input[type="radio"]').all()) await expect(r).toBeDisabled();
+  await expect(page.locator('#p-toad').getByRole('button', { name: 'Sold out' })).toBeDisabled();
 });
 
 test('shop: the sold-out 2026 Vole shows but cannot be added to the cart', async ({ page }) => {

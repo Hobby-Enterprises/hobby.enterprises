@@ -1,4 +1,4 @@
-import{a as e,c as t,o as n,r,s as i}from"./shop-DbmAiDrD.js";var a=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="group" aria-labelledby="scene-title" aria-describedby="scene-desc" class="room">
+import{a as e,c as t,o as n,r,s as i}from"./shop-ZBKavlYn.js";var a=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="group" aria-labelledby="scene-title" aria-describedby="scene-desc" class="room">
   <title id="scene-title">Hobby Hot Sauce: the office</title>
   <desc id="scene-desc">A cluttered home office with wood-paneled walls and green shag carpet. A window behind the desk shows a red wacky waving inflatable tube man flailing in the yard. A standing desk holds a monitor split between a Hobbypedia page about the Hobby 2026 sauces and a Hobby Games screen. Under the desk: a beige computer tower, Dirt the dog, and an open mini fridge packed with hot sauce, next to a sparking wall outlet.</desc>
 

@@ -120,7 +120,7 @@ function build(): Overlay {
       </figure>
 
       <h4 class="wp-h2" id="wiki-buy">Getting a bottle</h4>
-      <p>Bottles are sold through the <a href="./shop.html">Hobby shop</a>. Orders go through Instagram (<a href="https://www.instagram.com/hobbyhotsauce/">@hobbyhotsauce</a>) and are paid with Venmo (<a href="https://venmo.com/u/hobbyHotSauce">@hobbyHotSauce</a>). Quantities are limited${gone.length ? `, and ${gone.map((s) => s.name).join(' and ')} ${gone.length > 1 ? 'are' : 'is'} already gone` : ''}.</p>
+      <p>Bottles are sold through the <a href="./shop.html">Hobby shop</a>. Orders go through Instagram (<a href="https://www.instagram.com/hobbyhotsauce/">@hobbyhotsauce</a>) and are paid with Venmo (<a href="https://venmo.com/u/hobbyHotSauce">@hobbyHotSauce</a>). ${gone.length === list.length ? 'The 2026 sauces are all sold out' : 'Quantities are limited'}${gone.length && gone.length < list.length ? `, and ${gone.map((s) => s.name).join(' and ')} ${gone.length > 1 ? 'are' : 'is'} already gone` : ''}.</p>
 
       <h4 class="wp-h2" id="wiki-see-also">See also</h4>
       <ul>

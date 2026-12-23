@@ -20,6 +20,13 @@ export const venmo = {
 /** Shown at the top of the shop. Set to '' to hide it. */
 export const pricesNote = '';
 
+/**
+ * Everything is out of stock (2026-12-23): every size, and so every bundle, shows "Sold out" and
+ * can't be bought. To sell again, set this to false: each size then goes back to its own `soldOut`
+ * below. Also take "(sold out)" off the sizes in sauces.json (the fridge cards and plain version).
+ */
+export const everythingSoldOut: boolean = true;
+
 export interface ShopSize {
   size: string;
   price: number;
@@ -50,7 +57,7 @@ export interface ShopSauce {
   sizes: ShopSize[];
 }
 
-export const shopSauces: ShopSauce[] = [
+const stock: ShopSauce[] = [
   // 2026
   {
     id: 'tube-man',
@@ -165,6 +172,10 @@ export const shopSauces: ShopSauce[] = [
     sizes: [{ size: '3.5 oz', price: 5 }],
   },
 ];
+
+export const shopSauces: ShopSauce[] = everythingSoldOut
+  ? stock.map((s) => ({ ...s, sizes: s.sizes.map((z) => ({ ...z, soldOut: true })) }))
+  : stock;
 
 export interface BundleItem {
   id: string;

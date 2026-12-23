@@ -3,6 +3,7 @@ import '../styles/overlays.css';
 import '../styles/shop.css';
 import {
   bundles,
+  everythingSoldOut,
   instagram,
   pricesNote,
   shopSauces,
@@ -191,7 +192,7 @@ function saucePage(s: ShopSauce): Overlay {
       <div class="pp-info">
         ${sauce ? `<p class="pp-heat">${heatPeppers(sauce.heat)}</p>` : `<p class="pp-year">From the ${s.year} batch</p>`}
         <p>${esc(desc)}</p>
-        ${isSoldOut(s) ? `<p class="sold-out sold-out-big">Sold out. Check the bundles and the vault for what's left.</p>` : isLimited(s) ? `<p class="hurry hurry-big">🔥 ${HURRY}</p>` : ''}
+        ${isSoldOut(s) ? `<p class="sold-out sold-out-big">Sold out.${everythingSoldOut ? '' : " Check the bundles and the vault for what's left."}</p>` : isLimited(s) ? `<p class="hurry hurry-big">🔥 ${HURRY}</p>` : ''}
         <fieldset class="sizes"><legend>Size</legend>
           ${s.sizes
             .map(
@@ -260,7 +261,7 @@ function bundlePage(b: Bundle): Overlay {
       <div class="pp-art pp-bundle">${bottlesImg(bundleBottles(b))}</div>
       <div class="pp-info">
         <p class="pp-price">${money(b.price)}${retail > b.price ? ` <s>${money(retail)}</s> <span class="save">Save ${money(retail - b.price)}</span>` : ''}</p>
-        ${bundleSoldOut(b) ? `<p class="sold-out sold-out-big">Sold out. Check the other bundles for what's left.</p>` : b.note ? `<p class="pp-note">${esc(b.note)}</p>` : ''}
+        ${bundleSoldOut(b) ? `<p class="sold-out sold-out-big">Sold out.${everythingSoldOut ? '' : " Check the other bundles for what's left."}</p>` : b.note ? `<p class="pp-note">${esc(b.note)}</p>` : ''}
         <p class="pp-size">${bottleCount(b)}:</p>
         <ul class="pp-list">${b.items
           .map((it, k) => {
@@ -464,6 +465,15 @@ document.addEventListener('click', (e) => {
   else openPage(id, () => saucePage(byId.get(id)!));
 });
 document.querySelector('.cart-button')!.addEventListener('click', openCart);
+// A cart saved on an earlier visit may hold things that have sold out since: take them out.
+for (const { key } of [...cart.lines()]) {
+  const [id, size] = key.split('|');
+  const bundle = bundles.find((b) => key === `bundle:${b.slug}`);
+  const gone = bundle
+    ? bundleSoldOut(bundle)
+    : byId.get(id!)?.sizes.find((z) => z.size === size)?.soldOut;
+  if (gone) cart.setQty(key, 0);
+}
 cart.onChange(updateCartButton);
 updateCartButton();
 

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { bundles, everythingSoldOut, shopSauces } from '../src/data/shop';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -203,8 +204,9 @@ test('the Buy Sauce frame goes to the shop, and the hint bounces on load', async
 });
 
 test('shop: add a sauce and a bundle, then checkout says DM on Instagram', async ({ page }) => {
+  test.skip(everythingSoldOut, 'nothing is for sale');
   await page.goto('./shop.html');
-  await expect(page.locator('[data-id="toad"] .hurry')).toBeVisible(); // fewer than 20 left
+  await expect(page.locator('[data-id="tube-man"] .hurry')).toBeVisible(); // fewer than 20 left
   await expect(page.locator('[data-id="oops"] .hurry')).toHaveCount(0);
   await page.locator('[data-id="tube-man"]').click();
   await page.locator('#p-tube-man').getByText('5 oz').click();
@@ -238,6 +240,7 @@ test('the phone on the desk links to the Hobby Hot Sauce Instagram', async ({ pa
 });
 
 test('shop: Copy my order puts the order on the clipboard', async ({ page, context }) => {
+  test.skip(everythingSoldOut, 'nothing is for sale');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./shop.html');
   await page.locator('[data-id="oops"]').click();
@@ -285,6 +288,7 @@ test('the windows follow the clock: stars and moon at night, sun in the day', as
 });
 
 test('shop: the Modest 2026 Lineup comes with a free Shit My Ass', async ({ page }) => {
+  test.skip(everythingSoldOut, 'nothing is for sale');
   await page.goto('./shop.html');
   await page.locator('[data-id="modest-lineup-2026"]').click();
   const pageEl = page.locator('#p-modest-lineup-2026');
@@ -297,9 +301,10 @@ test('shop: the Modest 2026 Lineup comes with a free Shit My Ass', async ({ page
   await expect(page.locator('.order-text')).toContainText('1 x The Modest 2026 Lineup bundle: $33');
 });
 
-test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never in a bundle', async ({
+test('shop: 8 oz Tube Man sold out, so its bundles are too; Toad is sold out and in no bundle', async ({
   page,
 }) => {
+  test.skip(everythingSoldOut, 'nothing is for sale');
   await page.goto('./shop.html');
   for (const id of ['lineup-2026', 'trio-2026']) {
     await expect(page.locator(`[data-id="${id}"]`)).toContainText('Sold out');
@@ -307,7 +312,7 @@ test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never i
     await expect(page.locator(`#p-${id}`).getByRole('button', { name: 'Sold out' })).toBeDisabled();
     await page.locator(`#p-${id} .overlay-close`).click();
   }
-  // Every bundle still for sale: no 8 oz Tube Man or 8 oz Toad
+  // Every bundle: no 8 oz Tube Man (unless sold out) and no Toad at all
   const open = page.locator(
     '#bundle-grid .product:not(.is-sold-out) .product-open, #vault-grid .product:not(.is-sold-out) .product-open',
   );
@@ -316,8 +321,15 @@ test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never i
     await page.locator(`[data-id="${id}"]`).click();
     const list = page.locator(`#p-${id} .pp-list`);
     if (await list.count()) {
-      await expect(list).not.toContainText(/Tube Man 8 oz|Toad 8 oz/);
+      await expect(list).not.toContainText(/Tube Man 8 oz/);
     }
+    await page.locator(`#p-${id} .overlay-close`).click();
+  }
+  const all = page.locator('#bundle-grid .product-open');
+  const bundleIds = await all.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.id!));
+  for (const id of bundleIds) {
+    await page.locator(`[data-id="${id}"]`).click();
+    await expect(page.locator(`#p-${id} .pp-list`)).not.toContainText(/Toad(?! ’24)/);
     await page.locator(`#p-${id} .overlay-close`).click();
   }
   // Tube Man itself: the 5 oz still sells, the 8 oz can't be picked
@@ -325,10 +337,13 @@ test('shop: 8 oz Tube Man sold out, so its bundles are too; 8 oz Toad is never i
   await expect(page.locator('#p-tube-man input[value="8 oz"]')).toBeDisabled();
   await expect(page.locator('#p-tube-man input[value="5 oz"]')).toBeChecked();
   await page.locator('#p-tube-man .overlay-close').click();
-  // 8 oz Toad is still for sale on its own, marked Limited
+  // Toad (2026) is sold out in both sizes
+  await expect(page.locator('[data-id="toad"]')).toContainText('Sold out');
   await page.locator('[data-id="toad"]').click();
-  await expect(page.locator('#p-toad input[value="8 oz"]')).toBeEnabled();
-  await expect(page.locator('#p-toad label', { hasText: '8 oz' })).toContainText('Limited');
+  await expect(page.locator('#p-toad input[type="radio"]')).toHaveCount(2);
+  for (const r of await page.locator('#p-toad input[type="radio"]').all())
+    await expect(r).toBeDisabled();
+  await expect(page.locator('#p-toad').getByRole('button', { name: 'Sold out' })).toBeDisabled();
 });
 
 test('shop: the sold-out 2026 Vole shows but cannot be added to the cart', async ({ page }) => {
@@ -352,4 +367,35 @@ test('shop: the Heat Seeker Duo is Oops and Shit My Ass', async ({ page }) => {
   await expect(duo.locator('.pp-list li')).toHaveCount(2);
   await expect(duo.locator('.pp-list li').first()).toContainText('Oops');
   await expect(duo.locator('.pp-list li').last()).toContainText('Shit My Ass');
+});
+
+test('shop: when everything is sold out, nothing can be bought', async ({ page }) => {
+  test.skip(!everythingSoldOut, 'the shop is selling');
+  // A cart left over from before
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'hobby-cart-v2',
+      JSON.stringify([
+        { key: 'oops|5 oz', name: 'Oops', detail: '5 oz', price: 7, qty: 2 },
+        { key: 'bundle:juice-flight', name: 'Flight', detail: 'Bundle: x', price: 17, qty: 1 },
+      ]),
+    ),
+  );
+  await page.goto('./shop.html');
+  await expect(page.locator('.cart-count')).toBeHidden();
+  await page.locator('.cart-button').click();
+  await expect(page.locator('#cart')).toContainText('Your cart is empty');
+  await page.locator('#cart .overlay-close').click();
+
+  const ids = [...shopSauces.map((s) => s.id), ...bundles.map((b) => b.slug)];
+  await expect(page.locator('.product')).toHaveCount(ids.length);
+  await expect(page.locator('.product.is-sold-out')).toHaveCount(ids.length);
+  await expect(page.locator('.hurry')).toHaveCount(0);
+  for (const id of ids) {
+    await page.locator(`[data-id="${id}"]`).click();
+    const product = page.locator(`#p-${id}`);
+    await expect(product.getByRole('button', { name: 'Sold out' })).toBeDisabled();
+    await expect(product.getByRole('button', { name: 'Add to cart' })).toHaveCount(0);
+    await product.locator('.overlay-close').click();
+  }
 });

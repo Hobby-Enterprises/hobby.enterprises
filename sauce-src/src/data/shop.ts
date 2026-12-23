@@ -20,6 +20,13 @@ export const venmo = {
 /** Shown at the top of the shop. Set to '' to hide it. */
 export const pricesNote = '';
 
+/**
+ * Everything is out of stock (2026-12-23): every size, and so every bundle, shows "Sold out" and
+ * can't be bought. To sell again, set this to false: each size then goes back to its own `soldOut`
+ * below. Also take "(sold out)" off the sizes in sauces.json (the fridge cards and plain version).
+ */
+export const everythingSoldOut: boolean = true;
+
 export interface ShopSize {
   size: string;
   price: number;
@@ -50,7 +57,7 @@ export interface ShopSauce {
   sizes: ShopSize[];
 }
 
-export const shopSauces: ShopSauce[] = [
+const stock: ShopSauce[] = [
   // 2026
   {
     id: 'tube-man',
@@ -85,10 +92,10 @@ export const shopSauces: ShopSauce[] = [
     color: '#6a8f2a',
     cap: '#1d6b2a',
     photo: 'toad',
+    // Sold out (2026-12-15), and taken out of the bundles.
     sizes: [
-      { size: '5 oz', price: 7, limited: true, bottle: 'woozy' },
-      // Only a few 8 oz left (2026-12-15): sold on its own only, never in a bundle.
-      { size: '8 oz', price: 10, limited: true, bottle: 'swing top', photo: 'toad-8oz' },
+      { size: '5 oz', price: 7, soldOut: true, bottle: 'woozy' },
+      { size: '8 oz', price: 10, soldOut: true, bottle: 'swing top', photo: 'toad-8oz' },
     ],
   },
   {
@@ -166,6 +173,10 @@ export const shopSauces: ShopSauce[] = [
   },
 ];
 
+export const shopSauces: ShopSauce[] = everythingSoldOut
+  ? stock.map((s) => ({ ...s, sizes: s.sizes.map((z) => ({ ...z, soldOut: true })) }))
+  : stock;
+
 export interface BundleItem {
   id: string;
   size: string;
@@ -191,11 +202,10 @@ export const bundles: Bundle[] = [
     slug: 'lineup-2026',
     name: 'The Big 2026 Lineup for Sauceaholics',
     tag: '+ FREE SMA',
-    note: 'All five 2026 sauces, in the big 8 oz swing-top bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead.',
+    note: 'The 2026 sauces, in the big 8 oz swing-top bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead, and Toad sold out.',
     items: [
       { id: 'tube-man', size: '8 oz' },
       { id: 'vole-2024', size: '5 oz' },
-      { id: 'toad', size: '8 oz' },
       { id: 'oops', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
       { id: 'sma-2024', size: '3.5 oz', free: true },
@@ -206,11 +216,10 @@ export const bundles: Bundle[] = [
     slug: 'modest-lineup-2026',
     name: 'The Modest 2026 Lineup',
     tag: '+ FREE SMA',
-    note: 'All five 2026 sauces, in the small bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead.',
+    note: 'The 2026 sauces, in the small bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead, and Toad sold out.',
     items: [
       { id: 'tube-man', size: '5 oz' },
       { id: 'vole-2024', size: '5 oz' },
-      { id: 'toad', size: '5 oz' },
       { id: 'oops', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
       { id: 'sma-2024', size: '3.5 oz', free: true },
@@ -222,10 +231,9 @@ export const bundles: Bundle[] = [
     slug: 'core-sampler-2026',
     name: 'The No Flip 2026 Lineup',
     tag: 'No swing tops',
-    note: 'Every 2026 sauce that comes in a small bottle, so no swing tops.',
+    note: 'Every 2026 sauce still in stock that comes in a small bottle, so no swing tops.',
     items: [
       { id: 'tube-man', size: '5 oz' },
-      { id: 'toad', size: '5 oz' },
       { id: 'oops', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
     ],
@@ -236,10 +244,9 @@ export const bundles: Bundle[] = [
     slug: 'trio-2026',
     name: 'Swing Tops + Vintage Vole',
     tag: 'Sampler',
-    note: 'Tube Man and Toad in the big 8 oz swing tops, plus the 2024 Vole (the 2026 Vole sold out).',
+    note: 'Tube Man in the big 8 oz swing top, plus the 2024 Vole (the 2026 Vole and Toad sold out).',
     items: [
       { id: 'tube-man', size: '8 oz' },
-      { id: 'toad', size: '8 oz' },
       { id: 'vole-2024', size: '5 oz' },
     ],
     price: 26,

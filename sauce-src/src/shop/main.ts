@@ -144,15 +144,17 @@ function card(opts: {
   soldOut?: boolean;
 }): HTMLLIElement {
   const li = document.createElement('li');
+  // The black banner on the picture: "Sold out!" wins over a bundle's own tag
+  const tag = opts.soldOut ? 'Sold out!' : opts.tag;
   li.className = opts.soldOut ? 'product is-sold-out' : 'product';
   li.style.setProperty('--tint', opts.tint);
   li.innerHTML = `
     <button type="button" class="product-open" data-id="${opts.id}">
-      <span class="product-art">${opts.art}${opts.tag ? `<span class="product-tag">${opts.tag}</span>` : ''}</span>
+      <span class="product-art">${opts.art}${tag ? `<span class="product-tag">${tag}</span>` : ''}</span>
       <span class="product-name">${esc(opts.name)}</span>
       <span class="product-sub">${opts.sub}</span>
       ${opts.bundleOnly ? `<span class="product-price bundle-only">${esc(opts.bundleOnly)}</span>` : `<span class="product-price">${opts.price}</span>`}
-      ${opts.soldOut ? `<span class="sold-out">Sold out</span>` : opts.hurry ? `<span class="hurry">🔥 ${opts.hurryText ?? 'Hurry! Limited quantities'}</span>` : ''}
+      ${!opts.soldOut && opts.hurry ? `<span class="hurry">🔥 ${opts.hurryText ?? 'Hurry! Limited quantities'}</span>` : ''}
     </button>`;
   return li;
 }

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { bundles, everythingSoldOut, shopSauces } from '../src/data/shop';
+import { bundles, everythingSoldOut, extras, shopSauces } from '../src/data/shop';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -206,28 +206,25 @@ test('the Buy Sauce frame goes to the shop, and the hint bounces on load', async
 test('shop: add a sauce and a bundle, then checkout says DM on Instagram', async ({ page }) => {
   test.skip(everythingSoldOut, 'nothing is for sale');
   await page.goto('./shop.html');
-  await expect(page.locator('[data-id="tube-man"] .hurry')).toBeVisible(); // fewer than 20 left
   await expect(page.locator('[data-id="oops"] .hurry')).toHaveCount(0);
-  await page.locator('[data-id="tube-man"]').click();
-  await page.locator('#p-tube-man').getByText('5 oz').click();
-  await page.locator('#p-tube-man').getByRole('button', { name: 'Add to cart' }).click();
-  await page.locator('#p-tube-man .overlay-close').click();
-  await page.locator('[data-id="core-sampler-2026"]').click();
-  await page.locator('#p-core-sampler-2026').getByRole('button', { name: 'One more' }).click();
-  await page.locator('#p-core-sampler-2026').getByRole('button', { name: 'Add to cart' }).click();
-  await page.locator('#p-core-sampler-2026 .overlay-close').click();
+  await page.locator('[data-id="oops"]').click();
+  await page.locator('#p-oops').getByText('5 oz').click();
+  await page.locator('#p-oops').getByRole('button', { name: 'Add to cart' }).click();
+  await page.locator('#p-oops .overlay-close').click();
+  await page.locator('[data-id="fan-favorites"]').click();
+  await page.locator('#p-fan-favorites').getByRole('button', { name: 'One more' }).click();
+  await page.locator('#p-fan-favorites').getByRole('button', { name: 'Add to cart' }).click();
+  await page.locator('#p-fan-favorites .overlay-close').click();
   await expect(page.locator('.cart-count')).toHaveText('3');
   await page.locator('.cart-button').click();
-  await expect(page.locator('.cart-total')).toContainText('$60');
+  await expect(page.locator('.cart-total')).toContainText('$31');
   await page.getByRole('button', { name: 'Checkout' }).click();
   await expect(page.locator('#cart')).toContainText('DM @hobbyhotsauce on Instagram');
   await expect(page.getByRole('link', { name: 'Pay with Venmo' })).toHaveAttribute(
     'href',
     'https://venmo.com/u/hobbyHotSauce',
   );
-  await expect(page.locator('.order-text')).toContainText(
-    '2 x The No Flip 2026 Lineup bundle: $50',
-  );
+  await expect(page.locator('.order-text')).toContainText('2 x 2026 Fan Favorites bundle: $24');
   await page.reload();
   await expect(page.locator('.cart-count')).toHaveText('3'); // cart survives a reload
 });
@@ -287,63 +284,85 @@ test('the windows follow the clock: stars and moon at night, sun in the day', as
   expect(Number(await page.locator('#sky-stars').getAttribute('opacity'))).toBe(0);
 });
 
-test('shop: the Modest 2026 Lineup comes with a free Shit My Ass', async ({ page }) => {
+test('shop: the Juice Cleanse says only 3 left, and you cannot pick more', async ({ page }) => {
   test.skip(everythingSoldOut, 'nothing is for sale');
   await page.goto('./shop.html');
-  await page.locator('[data-id="modest-lineup-2026"]').click();
-  const pageEl = page.locator('#p-modest-lineup-2026');
-  await expect(pageEl.locator('.pp-price')).toContainText('$33');
-  await expect(pageEl.locator('.pp-list li').last()).toContainText('FREE');
-  await pageEl.getByRole('button', { name: 'Add to cart' }).click();
-  await pageEl.locator('.overlay-close').click();
-  await page.locator('.cart-button').click();
-  await page.getByRole('button', { name: 'Checkout' }).click();
-  await expect(page.locator('.order-text')).toContainText('1 x The Modest 2026 Lineup bundle: $33');
+  await expect(page.locator('[data-id="juice-cleanse"]')).toContainText('Only 3 left');
+  await page.locator('[data-id="juice-cleanse"]').click();
+  const p = page.locator('#p-juice-cleanse');
+  await expect(p.locator('.pp-price')).toContainText('$18');
+  await expect(p.locator('.hurry')).toContainText('Get it while it’s hot');
+  await expect(p.locator('.pp-list li')).toHaveCount(3);
+  for (let i = 0; i < 5; i++) await p.getByRole('button', { name: 'One more' }).click();
+  await expect(p.locator('.qty output')).toHaveText('3');
 });
 
-test('shop: 8 oz Tube Man sold out, so its bundles are too; Toad is sold out and in no bundle', async ({
+test('shop: bundles can all be bought; Juice 4 You is only in the Juice Cleanse', async ({
   page,
 }) => {
   test.skip(everythingSoldOut, 'nothing is for sale');
-  await page.goto('./shop.html');
-  for (const id of ['lineup-2026', 'trio-2026']) {
-    await expect(page.locator(`[data-id="${id}"]`)).toContainText('Sold out');
-    await page.locator(`[data-id="${id}"]`).click();
-    await expect(page.locator(`#p-${id}`).getByRole('button', { name: 'Sold out' })).toBeDisabled();
-    await page.locator(`#p-${id} .overlay-close`).click();
-  }
-  // Every bundle: no 8 oz Tube Man (unless sold out) and no Toad at all
-  const open = page.locator(
-    '#bundle-grid .product:not(.is-sold-out) .product-open, #vault-grid .product:not(.is-sold-out) .product-open',
+  expect(bundles.filter((b) => b.items.some((it) => it.id === 'juice4-2025'))).toHaveLength(1);
+  // A cart from before, with a bundle and a single that are gone
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'hobby-cart-v2',
+      JSON.stringify([
+        { key: 'bundle:juice-flight', name: 'Flight', detail: 'Bundle: x', price: 17, qty: 1 },
+        { key: 'juice4-2025|5 oz', name: 'Juice 4 You', detail: '5 oz', price: 7, qty: 1 },
+        { key: 'oops|5 oz', name: 'Oops', detail: '5 oz', price: 7, qty: 1 },
+      ]),
+    ),
   );
-  const ids = await open.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.id!));
-  for (const id of ids) {
-    await page.locator(`[data-id="${id}"]`).click();
-    const list = page.locator(`#p-${id} .pp-list`);
-    if (await list.count()) {
-      await expect(list).not.toContainText(/Tube Man 8 oz/);
-    }
-    await page.locator(`#p-${id} .overlay-close`).click();
-  }
-  const all = page.locator('#bundle-grid .product-open');
-  const bundleIds = await all.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.id!));
-  for (const id of bundleIds) {
-    await page.locator(`[data-id="${id}"]`).click();
-    await expect(page.locator(`#p-${id} .pp-list`)).not.toContainText(/Toad(?! ’24)/);
-    await page.locator(`#p-${id} .overlay-close`).click();
-  }
-  // Tube Man itself: the 5 oz still sells, the 8 oz can't be picked
-  await page.locator('[data-id="tube-man"]').click();
-  await expect(page.locator('#p-tube-man input[value="8 oz"]')).toBeDisabled();
-  await expect(page.locator('#p-tube-man input[value="5 oz"]')).toBeChecked();
-  await page.locator('#p-tube-man .overlay-close').click();
-  // Toad (2026) is sold out in both sizes
-  await expect(page.locator('[data-id="toad"]')).toContainText('Sold out');
-  await page.locator('[data-id="toad"]').click();
-  await expect(page.locator('#p-toad input[type="radio"]')).toHaveCount(2);
-  for (const r of await page.locator('#p-toad input[type="radio"]').all())
-    await expect(r).toBeDisabled();
-  await expect(page.locator('#p-toad').getByRole('button', { name: 'Sold out' })).toBeDisabled();
+  await page.goto('./shop.html');
+  await expect(page.locator('.cart-count')).toHaveText('1');
+  await expect(page.locator('#bundle-grid .product')).toHaveCount(
+    bundles.filter((b) => !b.vault).length,
+  );
+  await expect(page.locator('#bundle-grid .is-sold-out')).toHaveCount(0);
+  for (const id of ['throwback-2024', 'toad-2024', 'juic3-2024', 'vole-2024', 'sma-2024'])
+    await expect(page.locator(`#vault-grid [data-id="${id}"] .product-price`)).toContainText('$');
+  for (const id of ['tube-man', 'vole', 'toad'])
+    await expect(page.locator(`[data-id="${id}"]`)).toContainText('Sold out');
+  // Juice 4 You is listed, but only leads to its bundle
+  const j4 = page.locator('[data-id="juice4-2025"]');
+  await expect(j4).toContainText('Available in the Juice Cleanse bundle only');
+  await expect(j4).not.toContainText('$');
+  await j4.click();
+  const p = page.locator('#p-juice4-2025');
+  await expect(p.getByRole('button', { name: 'Add to cart' })).toHaveCount(0);
+  await p.getByRole('button', { name: 'See the Juice Cleanse' }).click();
+  await expect(page.locator('#p-juice-cleanse')).toBeVisible();
+});
+
+test('shop: One of Everything has every sauce sold on its own, plus a T-shirt and free shipping', async ({
+  page,
+}) => {
+  test.skip(everythingSoldOut, 'nothing is for sale');
+  const singles = shopSauces.filter((s) => !s.bundleOnly && s.sizes.some((z) => !z.soldOut));
+  const all = bundles.find((b) => b.slug === 'one-of-everything')!;
+  expect(all.items.map((it) => it.id).sort()).toEqual(singles.map((s) => s.id).sort());
+  // The Hobby Sampler is the same sauces, no shirt, for less than buying them one by one
+  const sampler = bundles.find((b) => b.slug === 'hobby-sampler')!;
+  expect(sampler.items).toEqual(all.items);
+  expect(sampler.gift).toBeUndefined();
+  await page.goto('./shop.html');
+  const cards = page.locator('#bundle-grid .product-open');
+  await expect(cards.nth(0)).toHaveAttribute('data-id', 'one-of-everything');
+  await expect(cards.nth(1)).toHaveAttribute('data-id', 'fan-favorites');
+  await page.locator('[data-id="hobby-sampler"]').click();
+  await expect(page.locator('#p-hobby-sampler .pp-price')).toContainText('Save $5');
+  await page.locator('#p-hobby-sampler .overlay-close').click();
+  await page.locator('[data-id="one-of-everything"]').click();
+  const p = page.locator('#p-one-of-everything');
+  await expect(p.locator('.pp-price')).toContainText('$45');
+  await expect(p.locator('.pp-list')).toContainText('While supplies last');
+  await expect(p.locator('.pp-list')).toContainText('US shipping FREE');
+  await expect(p).not.toContainText(/free (hobby )?t-shirt/i);
+  await p.getByRole('button', { name: 'Add to cart' }).click();
+  await p.locator('.overlay-close').click();
+  await page.locator('.cart-button').click();
+  await page.getByRole('button', { name: 'Checkout' }).click();
+  await expect(page.locator('.order-text')).toContainText('T-shirt size:');
 });
 
 test('shop: the sold-out 2026 Vole shows but cannot be added to the cart', async ({ page }) => {
@@ -353,16 +372,12 @@ test('shop: the sold-out 2026 Vole shows but cannot be added to the cart', async
   const vole = page.locator('#p-vole');
   await expect(vole.getByRole('button', { name: 'Sold out' })).toBeDisabled();
   await expect(vole.locator('input[type="radio"]')).toBeDisabled();
-  // the bundles that had it now have the 2024 Vole
-  await vole.locator('.overlay-close').click();
-  await page.locator('[data-id="lineup-2026"]').click();
-  await expect(page.locator('#p-lineup-2026 .pp-list')).toContainText('Vole ’24');
 });
 
-test('shop: the Heat Seeker Duo is Oops and Shit My Ass', async ({ page }) => {
+test('shop: Oops, I Shit My Ass is Oops and Shit My Ass', async ({ page }) => {
   await page.goto('./shop.html');
-  await page.locator('[data-id="heat-seeker-duo"]').click();
-  const duo = page.locator('#p-heat-seeker-duo');
+  await page.locator('[data-id="oops-sma"]').click();
+  const duo = page.locator('#p-oops-sma');
   await expect(duo.locator('.pp-price')).toContainText('$10');
   await expect(duo.locator('.pp-list li')).toHaveCount(2);
   await expect(duo.locator('.pp-list li').first()).toContainText('Oops');
@@ -387,7 +402,7 @@ test('shop: when everything is sold out, nothing can be bought', async ({ page }
   await expect(page.locator('#cart')).toContainText('Your cart is empty');
   await page.locator('#cart .overlay-close').click();
 
-  const ids = [...shopSauces.map((s) => s.id), ...bundles.map((b) => b.slug)];
+  const ids = [...shopSauces, ...extras].map((s) => s.id).concat(bundles.map((b) => b.slug));
   await expect(page.locator('.product')).toHaveCount(ids.length);
   await expect(page.locator('.product.is-sold-out')).toHaveCount(ids.length);
   await expect(page.locator('.hurry')).toHaveCount(0);
@@ -398,4 +413,61 @@ test('shop: when everything is sold out, nothing can be bought', async ({ page }
     await expect(product.getByRole('button', { name: 'Add to cart' })).toHaveCount(0);
     await product.locator('.overlay-close').click();
   }
+});
+
+test('shop: bundle cards show the crossed-out price of buying the bottles separately', async ({
+  page,
+}) => {
+  test.skip(everythingSoldOut, 'nothing is for sale');
+  await page.goto('./shop.html');
+  for (const [id, was] of [
+    ['fan-favorites', '$14'],
+    ['hobby-sampler', '$40'],
+    ['juice-cleanse', '$21'],
+    ['oops-sma', '$12'],
+    ['juice-box', '$14'],
+    ['throwback-2024', '$26'],
+  ])
+    await expect(page.locator(`[data-id="${id}"] .product-price s`)).toHaveText(was!);
+  // The shirt has no price of its own, so there is nothing to compare with
+  await expect(page.locator('[data-id="one-of-everything"] .product-price s')).toHaveCount(0);
+});
+
+test('shop: every sauce order gets a free sticker, an order of only $1 stickers does not', async ({
+  page,
+}) => {
+  test.skip(everythingSoldOut, 'nothing is for sale');
+  await page.goto('./shop.html');
+  await expect(page.locator('#freebie-note')).toContainText('free Hobby Hot Sauce sticker');
+  await page.locator('[data-id="sticker"]').click();
+  const p = page.locator('#p-sticker');
+  await p.getByRole('button', { name: 'One more' }).click();
+  await p.getByRole('button', { name: 'Add to cart' }).click();
+  await page.reload(); // the saved cart keeps it
+  await expect(page.locator('.cart-count')).toHaveText('2');
+  await page.locator('.cart-button').click();
+  await page.getByRole('button', { name: 'Checkout' }).click();
+  await expect(page.locator('.order-text')).toContainText('2 x Extra Sticker (Holographic): $2');
+  await expect(page.locator('.order-text')).not.toContainText('free sticker');
+  await page.locator('#cart .overlay-close').click();
+  // Add a sauce: now the free one comes too
+  await page.locator('[data-id="oops"]').click();
+  await page.locator('#p-oops').getByRole('button', { name: 'Add to cart' }).click();
+  await page.locator('#p-oops .overlay-close').click();
+  await page.locator('.cart-button').click();
+  await expect(page.locator('.cart-freebie')).toBeVisible();
+  await page.getByRole('button', { name: 'Checkout' }).click();
+  await expect(page.locator('.order-text')).toContainText('+ my free sticker');
+});
+
+test('shop: older sauces go by name only, without the year', async ({ page }) => {
+  await page.goto('./shop.html');
+  await expect(page.locator('#vault-grid [data-id="toad-2024"] .product-name')).toHaveText(
+    'Toad XCX',
+  );
+  await expect(page.locator('#vault-grid [data-id="vole-2024"] .product-name')).toHaveText('Vole');
+  await expect(page.locator('main')).not.toContainText(/’2\d/);
+  await page.locator('[data-id="throwback-2024"]').click();
+  await expect(page.locator('#p-throwback-2024 .pp-list')).toContainText('Toad XCX');
+  await expect(page.locator('#p-throwback-2024 .pp-list')).not.toContainText(/’2\d/);
 });

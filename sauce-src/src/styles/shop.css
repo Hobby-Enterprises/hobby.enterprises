@@ -648,3 +648,94 @@ body.shop-page {
   aspect-ratio: 24 / 47.5;
   max-width: none;
 }
+
+/* A free gift (the T-shirt), behind the bottles. */
+.pp-art {
+  position: relative;
+}
+.gift {
+  position: absolute;
+  inset: 4% 0 auto;
+  display: grid;
+  place-items: center;
+  height: 88%;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.35));
+}
+.gift img {
+  height: 100%;
+  width: auto;
+  max-width: 92%;
+  min-height: 0;
+  object-fit: contain;
+}
+.gift-full {
+  margin: 1.2rem 0 0;
+  padding: 0.8rem;
+  border-radius: 10px;
+  background: #fff;
+}
+.gift-full img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gift-full figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #5c4a38;
+  text-align: center;
+}
+.gift + .bottles {
+  position: relative;
+}
+.product-art .gift + .bottles {
+  height: 5.2rem;
+}
+.pp-bundle .gift + .bottles {
+  height: clamp(7rem, 19svh, 11rem);
+  margin-top: clamp(9rem, 25svh, 15rem);
+}
+/* A sauce that only comes in a bundle. */
+.product-price.bundle-only {
+  font-size: 0.9rem;
+}
+.bundle-only-big {
+  font-weight: 700;
+  color: #9a3412;
+}
+.sizes[hidden] {
+  display: none;
+}
+
+/* A bundle's bottles bought one by one, crossed out next to its price. */
+.product-price s {
+  margin-left: 0.25rem;
+  font-weight: 500;
+  font-size: 0.95em;
+  color: #746a5e;
+}
+
+/* Extras (the sticker): one picture, centred. */
+.extra-art,
+.pp-extra {
+  display: grid;
+  place-items: center;
+}
+.extra-art {
+  width: 100%;
+  height: 100%;
+}
+.extra-art img,
+.pp-extra img {
+  width: 82%;
+  height: auto;
+  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.35));
+}
+.pp-extra {
+  padding: 1.5rem 0;
+}
+.cart-freebie {
+  margin: 0.8rem 0 0;
+  font-weight: 600;
+  color: #2e7d32;
+}

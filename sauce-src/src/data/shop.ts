@@ -17,15 +17,16 @@ export const venmo = {
   url: 'https://venmo.com/u/hobbyHotSauce',
 };
 
-/** Shown at the top of the shop. Set to '' to hide it. */
-export const pricesNote = '';
+/** Shown at the top of the shop, and in the cart once it has any sauce in it (an order of only
+ *  extra stickers doesn't get a free one). Set to '' to hide it. */
+export const freebieNote = 'Every sauce order comes with a free Hobby Hot Sauce sticker.';
 
 /**
- * Everything is out of stock (2026-12-23): every size, and so every bundle, shows "Sold out" and
- * can't be bought. To sell again, set this to false: each size then goes back to its own `soldOut`
- * below. Also take "(sold out)" off the sizes in sauces.json (the fridge cards and plain version).
+ * Set to true to close the shop: every size, and so every bundle, shows "Sold out" and can't be
+ * bought. When false, each size has its own `soldOut` below. Keep the "(sold out)" on the sizes in
+ * sauces.json (the fridge cards and plain version) in step.
  */
-export const everythingSoldOut: boolean = true;
+export const everythingSoldOut: boolean = false;
 
 export interface ShopSize {
   size: string;
@@ -46,6 +47,8 @@ export interface ShopSauce {
   year: number;
   /** sauces.json slug, for the 2026 sauces. */
   sauce?: string;
+  /** Not sold on its own: listed, but points to the bundle with this slug. */
+  bundleOnly?: string;
   /** Used when there is no sauces.json entry. */
   description?: string;
   /** Short name for a drawn bottle's label (when there is no photo). */
@@ -68,8 +71,7 @@ const stock: ShopSauce[] = [
     cap: '#1f8f3a',
     photo: 'tube-man',
     sizes: [
-      { size: '5 oz', price: 10, limited: true, bottle: 'woozy' },
-      // The 8 oz sold out (2026-12-15), so the bundles with it are sold out too.
+      { size: '5 oz', price: 10, soldOut: true, bottle: 'woozy' },
       { size: '8 oz', price: 15, soldOut: true, bottle: 'swing top', photo: 'tube-man-8oz' },
     ],
   },
@@ -81,7 +83,6 @@ const stock: ShopSauce[] = [
     color: '#d9381e',
     cap: '#f58a3c',
     photo: 'vole',
-    // The 2026 Vole sold out (2026-12-12); the bundles that had it now have the 2024 Vole.
     sizes: [{ size: '8 oz', price: 10, soldOut: true, bottle: 'swing top', photo: 'vole-8oz' }],
   },
   {
@@ -92,7 +93,6 @@ const stock: ShopSauce[] = [
     color: '#6a8f2a',
     cap: '#1d6b2a',
     photo: 'toad',
-    // Sold out (2026-12-15), and taken out of the bundles.
     sizes: [
       { size: '5 oz', price: 7, soldOut: true, bottle: 'woozy' },
       { size: '8 oz', price: 10, soldOut: true, bottle: 'swing top', photo: 'toad-8oz' },
@@ -121,6 +121,7 @@ const stock: ShopSauce[] = [
   // From the vault (older batches). Ingredients from the Hobby label archive.
   {
     id: 'juice4-2025',
+    bundleOnly: 'juice-cleanse',
     name: 'Juice 4 You',
     year: 2025,
     description: 'The 2025 Juice. The fourth year of the longest-running Hobby sauce.',
@@ -131,7 +132,7 @@ const stock: ShopSauce[] = [
   },
   {
     id: 'toad-2024',
-    name: 'Toad',
+    name: 'Toad XCX',
     year: 2024,
     description: 'The 2024 Toad: a mild green sauce. Fermented peppers, brine and salt.',
     color: '#7aa62a',
@@ -169,13 +170,41 @@ const stock: ShopSauce[] = [
     color: '#6b2e12',
     cap: '#111111',
     photo: 'sma-2024',
-    sizes: [{ size: '3.5 oz', price: 5 }],
+    sizes: [{ size: '3.5 oz', price: 5, limited: true }],
   },
 ];
 
 export const shopSauces: ShopSauce[] = everythingSoldOut
   ? stock.map((s) => ({ ...s, sizes: s.sizes.map((z) => ({ ...z, soldOut: true })) }))
   : stock;
+
+/** Things that aren't sauce. */
+export interface Extra {
+  id: string;
+  name: string;
+  /** Short line on the card. */
+  sub: string;
+  description: string;
+  price: number;
+  /** File in public/sauce-assets/. */
+  photo: string;
+  alt: string;
+  soldOut?: boolean;
+}
+
+export const extras: Extra[] = [
+  {
+    id: 'sticker',
+    name: 'Extra Sticker',
+    sub: 'Holographic',
+    description:
+      'A shiny holographic Hobby Hot Sauce sticker. You get one free with every sauce order. These are for when one is not enough.',
+    price: 1,
+    photo: 'sticker.webp',
+    alt: 'Holographic Hobby Hot Sauce sticker',
+    soldOut: everythingSoldOut,
+  },
+];
 
 export interface BundleItem {
   id: string;
@@ -191,71 +220,91 @@ export interface Bundle {
   tag: string;
   /** One line under the price on the bundle's page. */
   note?: string;
+  /** Only this many left: shown on the card and the bundle's page, and the most you can pick. */
+  left?: number;
+  /** Shipped at no extra cost, within the US. */
+  freeShipping?: boolean;
+  /** Something in the bundle that isn't a sauce. Photos are files in public/sauce-assets/: `photo` stands
+   *  behind the bottles, `fullPhoto` is shown on the bundle's page. */
+  gift?: { name: string; note: string; photo: string; fullPhoto: string; alt: string };
   /** Show in "From the Vault" (older batches) instead of Bundles. */
   vault?: boolean;
   items: BundleItem[];
   price: number;
 }
 
+/**
+ * Juice 4 You (3 left) is only in the Juice Cleanse, so running out of it only ends that one.
+ * Hold back 3 bottles of Juice 3 for it too.
+ * Coming once it has a name: 2024 Toad + 2024 Vole, $12.
+ */
 export const bundles: Bundle[] = [
   {
-    slug: 'lineup-2026',
-    name: 'The Big 2026 Lineup for Sauceaholics',
-    tag: '+ FREE SMA',
-    note: 'The 2026 sauces, in the big 8 oz swing-top bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead, and Toad sold out.',
+    slug: 'one-of-everything',
+    name: 'One of Everything',
+    tag: 'Free US shipping',
+    note: 'One of every sauce we still sell on its own. Juice 4 You is only in the Juice Cleanse.',
+    gift: {
+      name: 'Hobby T-shirt',
+      note: 'While supplies last',
+      photo: 'tee-back.webp',
+      fullPhoto: 'tee-front-back.webp',
+      alt: 'The Hobby T-shirt, tan with green print. Front: Hobby Hot Sauce, Est. 2019. Back: a wavy tube man in a pepper patch.',
+    },
     items: [
-      { id: 'tube-man', size: '8 oz' },
-      { id: 'vole-2024', size: '5 oz' },
       { id: 'oops', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
-      { id: 'sma-2024', size: '3.5 oz', free: true },
-    ],
-    price: 39,
-  },
-  {
-    slug: 'modest-lineup-2026',
-    name: 'The Modest 2026 Lineup',
-    tag: '+ FREE SMA',
-    note: 'The 2026 sauces, in the small bottle where there is one. The 2026 Vole sold out, so you get the 2024 Vole instead, and Toad sold out.',
-    items: [
-      { id: 'tube-man', size: '5 oz' },
+      { id: 'toad-2024', size: '5 oz' },
+      { id: 'juic3-2024', size: '5 oz' },
       { id: 'vole-2024', size: '5 oz' },
-      { id: 'oops', size: '5 oz' },
-      { id: 'j5', size: '5 oz' },
-      { id: 'sma-2024', size: '3.5 oz', free: true },
+      { id: 'sma-2024', size: '3.5 oz' },
     ],
-    price: 33,
+    freeShipping: true,
+    price: 45,
   },
   {
-    // Was "2026 5 oz Core Sampler"; the slug stays so carts and links keep working.
-    slug: 'core-sampler-2026',
-    name: 'The No Flip 2026 Lineup',
-    tag: 'No swing tops',
-    note: 'Every 2026 sauce still in stock that comes in a small bottle, so no swing tops.',
+    slug: 'fan-favorites',
+    name: '2026 Fan Favorites',
+    tag: 'New batch',
+    note: 'Two of our favorite 2026 sauces.',
     items: [
-      { id: 'tube-man', size: '5 oz' },
       { id: 'oops', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
     ],
-    price: 25,
+    price: 12,
   },
   {
-    // Was "2026 8 oz Trio" with the 2026 Vole, which sold out.
-    slug: 'trio-2026',
-    name: 'Swing Tops + Vintage Vole',
-    tag: 'Sampler',
-    note: 'Tube Man in the big 8 oz swing top, plus the 2024 Vole (the 2026 Vole and Toad sold out).',
+    slug: 'hobby-sampler',
+    name: 'The Hobby Sampler',
+    tag: 'Save $5',
+    note: 'The same six sauces as One of Everything, without the T-shirt.',
     items: [
-      { id: 'tube-man', size: '8 oz' },
+      { id: 'oops', size: '5 oz' },
+      { id: 'j5', size: '5 oz' },
+      { id: 'toad-2024', size: '5 oz' },
+      { id: 'juic3-2024', size: '5 oz' },
       { id: 'vole-2024', size: '5 oz' },
+      { id: 'sma-2024', size: '3.5 oz' },
     ],
-    price: 26,
+    price: 35,
   },
   {
-    slug: 'heat-seeker-duo',
-    name: 'Heat Seeker Duo',
-    tag: 'Variety',
-    // Was the 2024 Vole + SMA; the 2024 Vole isn't hot enough for it (2026-12-15).
+    slug: 'juice-cleanse',
+    name: 'Juice Cleanse',
+    tag: 'Only 3 left',
+    left: 3,
+    note: 'All three Juices: 2024, 2025 and 2026. These are the last 3 bottles of Juice 4 You.',
+    items: [
+      { id: 'juic3-2024', size: '5 oz' },
+      { id: 'juice4-2025', size: '5 oz' },
+      { id: 'j5', size: '5 oz' },
+    ],
+    price: 18,
+  },
+  {
+    slug: 'oops-sma',
+    name: 'Oops, I Shit My Ass',
+    tag: 'Hottest',
     note: 'The two hottest sauces we have left: this year’s Oops and the superhot Shit My Ass.',
     items: [
       { id: 'oops', size: '5 oz' },
@@ -264,34 +313,20 @@ export const bundles: Bundle[] = [
     price: 10,
   },
   {
-    slug: 'juice-flight',
-    name: 'Juice Series Flight',
-    tag: 'Variety',
+    slug: 'juice-box',
+    name: 'Juice Box',
+    tag: 'Old + new',
+    note: 'Juice 3 from 2024 and this year’s Juice 5.',
     items: [
+      { id: 'juic3-2024', size: '5 oz' },
       { id: 'j5', size: '5 oz' },
-      { id: 'juice4-2025', size: '5 oz' },
-      { id: 'juic3-2024', size: '5 oz' },
     ],
-    price: 17,
-  },
-  {
-    slug: 'vault-clearance',
-    name: '2024-2025 Vault Clearance Pack',
-    tag: 'Clearance',
-    vault: true,
-    items: [
-      { id: 'juice4-2025', size: '5 oz' },
-      { id: 'toad-2024', size: '5 oz' },
-      { id: 'juic3-2024', size: '5 oz' },
-      { id: 'vole-2024', size: '5 oz' },
-      { id: 'sma-2024', size: '3.5 oz' },
-    ],
-    price: 23,
+    price: 12,
   },
   {
     slug: 'throwback-2024',
     name: '2024 Throwback 4-Pack',
-    tag: 'Clearance',
+    tag: 'Throwback',
     vault: true,
     items: [
       { id: 'toad-2024', size: '5 oz' },

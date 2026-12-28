@@ -582,10 +582,6 @@ body.shop-page {
   text-transform: none;
   letter-spacing: 0;
 }
-.product.is-sold-out .product-art > :not(.product-tag) {
-  filter: grayscale(0.7);
-  opacity: 0.7;
-}
 .product.is-sold-out .product-price {
   text-decoration: line-through;
 }

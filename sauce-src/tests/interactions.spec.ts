@@ -322,7 +322,7 @@ test('shop: bundles can all be bought; Juice 4 You is only in the Juice Cleanse'
   for (const id of ['throwback-2024', 'toad-2024', 'juic3-2024', 'vole-2024', 'sma-2024'])
     await expect(page.locator(`#vault-grid [data-id="${id}"] .product-price`)).toContainText('$');
   for (const id of ['tube-man', 'vole', 'toad'])
-    await expect(page.locator(`[data-id="${id}"]`)).toContainText('Sold out');
+    await expect(page.locator(`[data-id="${id}"] .product-tag`)).toHaveText('Sold out!');
   // Juice 4 You is listed, but only leads to its bundle
   const j4 = page.locator('[data-id="juice4-2025"]');
   await expect(j4).toContainText('Available in the Juice Cleanse bundle only');
